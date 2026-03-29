@@ -1,0 +1,55 @@
+/* =============================================
+   KISANSETU – STYLE.CSS
+   Unified stylesheet entry point.
+   Imports the full design system + page styles.
+   Use this single file instead of linking main.css
+   + home.css / pages.css separately.
+   ============================================= */
+
+/* ── Core design system (variables, reset, nav, footer, animations) ── */
+@import url('main.css');
+
+/* ── Home page specific styles ── */
+@import url('home.css');
+
+/* ── Inner pages (dashboard, marketplace, weather, etc.) ── */
+@import url('pages.css');
+
+/* ── Extra polish & fixes ── */
+
+/* Smooth font rendering for all browsers */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure the Outfit font is always applied */
+body {
+  font-family: 'Outfit', 'Noto Sans Devanagari', system-ui, sans-serif !important;
+}
+
+/* Fix: footer-bottom inside container needs proper padding on small screens */
+@media (max-width: 768px) {
+  .footer-bottom {
+    padding: var(--space-md) var(--space-md);
+  }
+}
+
+/* Fix: page-header padding on mobile */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 100px var(--space-md) 40px;
+  }
+  .page-header h1 {
+    font-size: clamp(1.75rem, 8vw, 3rem);
+  }
+}
+
+/* Fix: auth layout full height on mobile */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: var(--space-lg);
+    margin: 0 var(--space-sm);
+  }
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Farmer Dashboard – Track your crops, expenses, profits and get personalized alerts." />
+  <title>Dashboard – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+      <a href="#" class="btn btn-primary" style="font-size:0.85rem;padding:10px 18px;" onclick="openModal('cropModal')">+ Add Crop</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar">RS</div>
+      <div>
+        <div class="user-name">Ramesh Singh</div>
+        <div class="user-role">🌾 Wheat & Rice Farmer</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="sidebar-link active"><span class="sidebar-link-icon">📊</span> Overview</a>
+      <a href="#crops" class="sidebar-link"><span class="sidebar-link-icon">🌱</span> My Crops</a>
+      <a href="#weather" class="sidebar-link"><span class="sidebar-link-icon">⛅</span> Weather</a>
+      <a href="#market" class="sidebar-link"><span class="sidebar-link-icon">📈</span> Market Prices</a>
+      <a href="marketplace.html" class="sidebar-link"><span class="sidebar-link-icon">🛒</span> My Listings</a>
+      <a href="equipment.html" class="sidebar-link"><span class="sidebar-link-icon">🚜</span> Equipment</a>
+      <a href="#expenses" class="sidebar-link"><span class="sidebar-link-icon">💰</span> Expenses</a>
+      <a href="learn.html" class="sidebar-link"><span class="sidebar-link-icon">📚</span> Learning</a>
+      <a href="community.html" class="sidebar-link"><span class="sidebar-link-icon">💬</span> Community</a>
+      <hr style="border:none;border-top:1px solid var(--border-subtle);margin:12px 0"/>
+      <a href="login.html" class="sidebar-link" style="color:var(--rose-400)"><span class="sidebar-link-icon">🚪</span> Sign Out</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- Welcome -->
+    <div class="dash-welcome" id="overview">
+      <h1>Good Evening, Ramesh 👋</h1>
+      <p style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Saturday, 28 March 2026 · Amritsar, Punjab · Here's your farm summary</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="kpi-icon" style="background:rgba(34,197,94,0.12)">🌿</div>
+          <span class="kpi-badge up">▲ 2 new</span>
+        </div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Active Crops</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="kpi-icon" style="background:rgba(245,158,11,0.12)">💰</div>
+          <span class="kpi-badge up">▲ 12%</span>
+        </div>
+        <div class="kpi-value">₹2.4L</div>
+        <div class="kpi-label">Total Revenue (Season)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="kpi-icon" style="background:rgba(99,102,241,0.12)">📦</div>
+          <span class="kpi-badge up">▲ 3</span>
+        </div>
+        <div class="kpi-value">8</div>
+        <div class="kpi-label">Active Listings</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="kpi-icon" style="background:rgba(14,165,233,0.12)">🌧️</div>
+          <span class="kpi-badge down">Alert</span>
+        </div>
+        <div class="kpi-value">27°C</div>
+        <div class="kpi-label">Today's Temperature</div>
+      </div>
+    </div>
+
+    <!-- Weather Widget -->
+    <div class="weather-widget" id="weather">
+      <div class="weather-widget-header">
+        <h2>⛅ Weather – Amritsar, Punjab</h2>
+        <a href="weather.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem">Full Forecast →</a>
+      </div>
+      <div class="weather-current">
+        <div class="weather-main-icon">⛅</div>
+        <div>
+          <div class="weather-temp">27°C</div>
+          <div class="weather-desc">Partly Cloudy</div>
+        </div>
+        <div class="weather-meta">
+          <div class="weather-meta-item"><div class="weather-meta-val">72%</div><div class="weather-meta-key">Humidity</div></div>
+          <div class="weather-meta-item"><div class="weather-meta-val">12 km/h</div><div class="weather-meta-key">Wind</div></div>
+          <div class="weather-meta-item"><div class="weather-meta-val">8 km</div><div class="weather-meta-key">Visibility</div></div>
+          <div class="weather-meta-item"><div class="weather-meta-val">18%</div><div class="weather-meta-key">Rain Chance</div></div>
+        </div>
+      </div>
+      <div class="weather-weekdays">
+        <div class="weather-day"><div class="weather-day-name">Sat</div><div class="weather-day-icon">⛅</div><div class="weather-day-temp">27°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Sun</div><div class="weather-day-icon">☀️</div><div class="weather-day-temp">30°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Mon</div><div class="weather-day-icon">🌦️</div><div class="weather-day-temp">24°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Tue</div><div class="weather-day-icon">🌧️</div><div class="weather-day-temp">21°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Wed</div><div class="weather-day-icon">⛈️</div><div class="weather-day-temp">19°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Thu</div><div class="weather-day-icon">🌤️</div><div class="weather-day-temp">23°</div></div>
+        <div class="weather-day"><div class="weather-day-name">Fri</div><div class="weather-day-icon">☀️</div><div class="weather-day-temp">28°</div></div>
+      </div>
+    </div>
+
+    <!-- My Crops -->
+    <div class="crops-section" id="crops">
+      <div class="section-bar">
+        <h2>🌱 My Crops</h2>
+        <button class="btn btn-primary" style="font-size:0.8rem;padding:10px 18px" onclick="openModal('cropModal')">+ Add Crop</button>
+      </div>
+      <div class="crops-grid">
+        <div class="crop-card">
+          <div class="crop-header">
+            <div class="crop-icon">🌾</div>
+            <div><div class="crop-name">Wheat (HD-2967)</div><div class="crop-variety">Rabi Crop · 8 acres</div></div>
+          </div>
+          <div class="crop-progress">
+            <div class="crop-progress-label"><span>Growth Stage</span><span>Heading</span></div>
+            <div class="crop-progress-label"><span style="color:var(--text-muted)">Progress</span><span>75%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div class="crop-footer">
+            <div class="crop-stat"><div class="crop-stat-val">28 Mar</div><div class="crop-stat-key">Sown</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">15 May</div><div class="crop-stat-key">Expected Harvest</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">~160 qtl</div><div class="crop-stat-key">Yield</div></div>
+          </div>
+        </div>
+        <div class="crop-card">
+          <div class="crop-header">
+            <div class="crop-icon" style="background:rgba(245,158,11,0.1)">🌾</div>
+            <div><div class="crop-name">Basmati Rice</div><div class="crop-variety">Kharif Crop · 5 acres</div></div>
+          </div>
+          <div class="crop-progress">
+            <div class="crop-progress-label"><span>Growth Stage</span><span>Tillering</span></div>
+            <div class="crop-progress-label"><span style="color:var(--text-muted)">Progress</span><span>35%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:35%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+          </div>
+          <div class="crop-footer">
+            <div class="crop-stat"><div class="crop-stat-val">15 Jun</div><div class="crop-stat-key">Sown</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">10 Oct</div><div class="crop-stat-key">Expected Harvest</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">~80 qtl</div><div class="crop-stat-key">Yield</div></div>
+          </div>
+        </div>
+        <div class="crop-card">
+          <div class="crop-header">
+            <div class="crop-icon" style="background:rgba(99,102,241,0.1)">🌽</div>
+            <div><div class="crop-name">Sweet Corn</div><div class="crop-variety">Hybrid · 2 acres</div></div>
+          </div>
+          <div class="crop-progress">
+            <div class="crop-progress-label"><span>Growth Stage</span><span>Germination</span></div>
+            <div class="crop-progress-label"><span style="color:var(--text-muted)">Progress</span><span>10%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%;background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div></div>
+          </div>
+          <div class="crop-footer">
+            <div class="crop-stat"><div class="crop-stat-val">20 Mar</div><div class="crop-stat-key">Sown</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">20 Jun</div><div class="crop-stat-key">Expected Harvest</div></div>
+            <div class="crop-stat"><div class="crop-stat-val">~50 qtl</div><div class="crop-stat-key">Yield</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Prices -->
+    <div class="market-table-section" id="market">
+      <div class="section-bar">
+        <h2>📈 Live Mandi Prices</h2>
+        <a href="prices.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem">Full Table →</a>
+      </div>
+      <table class="market-table">
+        <thead>
+          <tr>
+            <th>Crop</th>
+            <th>Mandi</th>
+            <th>Min Price</th>
+            <th>Max Price</th>
+            <th>Modal Price</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="crop-cell"><span class="crop-emoji">🌾</span> Wheat</div></td><td>Amritsar</td><td>₹2,050</td><td>₹2,250</td><td>₹2,150</td><td class="price-up">▲ +₹25</td></tr>
+          <tr><td><div class="crop-cell"><span class="crop-emoji">🌾</span> Basmati</div></td><td>Karnal</td><td>₹3,200</td><td>₹3,800</td><td>₹3,500</td><td class="price-down">▼ −₹15</td></tr>
+          <tr><td><div class="crop-cell"><span class="crop-emoji">🍅</span> Tomato</div></td><td>Ludhiana</td><td>₹700</td><td>₹1,000</td><td>₹850</td><td class="price-up">▲ +₹65</td></tr>
+          <tr><td><div class="crop-cell"><span class="crop-emoji">🧅</span> Onion</div></td><td>Amritsar</td><td>₹1,100</td><td>₹1,300</td><td>₹1,200</td><td class="price-up">▲ +₹25</td></tr>
+          <tr><td><div class="crop-cell"><span class="crop-emoji">🌽</span> Maize</div></td><td>Patiala</td><td>₹1,800</td><td>₹1,980</td><td>₹1,890</td><td class="price-down">▼ −₹5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Expenses -->
+    <div id="expenses" style="margin-bottom:2rem">
+      <div class="section-bar">
+        <h2>💰 Expense Tracker</h2>
+        <button class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem" onclick="openModal('expenseModal')">+ Add Expense</button>
+      </div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon" style="background:rgba(244,63,94,0.12)">💸</div></div>
+          <div class="kpi-value" style="color:var(--rose-400)">₹48,500</div>
+          <div class="kpi-label">Total Expenses (Season)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon" style="background:rgba(34,197,94,0.12)">📥</div></div>
+          <div class="kpi-value" style="color:var(--green-400)">₹2,40,000</div>
+          <div class="kpi-label">Total Income (Season)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon" style="background:rgba(245,158,11,0.12)">📊</div></div>
+          <div class="kpi-value" style="color:var(--amber-400)">₹1,91,500</div>
+          <div class="kpi-label">Net Profit</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD CROP MODAL -->
+<div class="modal-overlay" id="cropModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🌱 Add New Crop</h3>
+      <span class="modal-close" onclick="closeModal('cropModal')">✕</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Crop Name</label>
+      <input type="text" class="form-input" placeholder="e.g. Wheat, Rice, Tomato" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Variety</label>
+        <input type="text" class="form-input" placeholder="e.g. HD-2967" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Area (acres)</label>
+        <input type="number" class="form-input" placeholder="e.g. 5" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Sowing Date</label>
+        <input type="date" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Expected Harvest</label>
+        <input type="date" class="form-input" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Season</label>
+      <select class="form-select">
+        <option>Kharif (June-Oct)</option>
+        <option>Rabi (Oct-Mar)</option>
+        <option>Zaid (Mar-Jun)</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="addCrop()">Save Crop 🌱</button>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💰 Add Expense</h3>
+      <span class="modal-close" onclick="closeModal('expenseModal')">✕</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select">
+        <option>🌱 Seeds</option>
+        <option>🧪 Fertilizer</option>
+        <option>💊 Pesticide</option>
+        <option>🚜 Labour</option>
+        <option>💧 Irrigation</option>
+        <option>📦 Transport</option>
+        <option>⚙️ Maintenance</option>
+        <option>🔧 Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Amount (₹)</label>
+        <input type="number" class="form-input" placeholder="e.g. 5000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-input" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <textarea class="form-textarea" placeholder="Optional notes..."></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="addExpense()">Save Expense 💰</button>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+function addCrop() {
+  closeModal('cropModal');
+  showToast('🌱', 'Crop Added!', 'Your new crop has been added to the dashboard.');
+}
+function addExpense() {
+  closeModal('expenseModal');
+  showToast('💰', 'Expense Saved!', 'Expense has been recorded successfully.');
+}
+</script>
+</body>
+</html>

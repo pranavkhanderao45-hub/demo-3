@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Learning Hub – Farming techniques, pest control guides, government schemes and video tutorials." />
+  <title>Learning Hub – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link active">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">📚 Learning Hub</div>
+  <h1>Grow Your <span class="text-gradient">Farming Knowledge</span></h1>
+  <p>Expert guides, video tutorials and government scheme information for modern farmers.</p>
+</div>
+
+<main style="padding:2rem 0 4rem">
+  <div class="container">
+
+    <!-- Search -->
+    <div class="search-bar" style="max-width:500px;margin-bottom:2rem">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search articles, techniques, guides..." />
+    </div>
+
+    <!-- Categories -->
+    <div class="learn-cats" style="margin-bottom:2rem">
+      <button class="learn-cat active" onclick="filterLearn('all',this)">📚 All Topics</button>
+      <button class="learn-cat" onclick="filterLearn('organic',this)">🍃 Organic Farming</button>
+      <button class="learn-cat" onclick="filterLearn('pest',this)">🐛 Pest Control</button>
+      <button class="learn-cat" onclick="filterLearn('modern',this)">⚙️ Modern Techniques</button>
+      <button class="learn-cat" onclick="filterLearn('scheme',this)">🏛️ Govt Schemes</button>
+      <button class="learn-cat" onclick="filterLearn('video',this)">▶️ Video Tutorials</button>
+    </div>
+
+    <!-- Featured Article -->
+    <div style="background:linear-gradient(135deg,rgba(236,72,153,0.08),rgba(245,158,11,0.06));border:1px solid rgba(236,72,153,0.15);border-radius:var(--radius-xl);padding:2rem;margin-bottom:2rem;display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+      <div style="font-size:4rem;flex-shrink:0">🌿</div>
+      <div style="flex:1">
+        <span style="background:rgba(236,72,153,0.15);color:#f9a8d4;padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em">⭐ Featured</span>
+        <h2 style="font-size:1.5rem;font-weight:800;margin:0.5rem 0">Complete Guide to Organic Farming in India</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem">Learn how to convert your conventional farm to organic, get certification, and fetch premium prices in the market. Includes soil preparation, composting, and pest management.</p>
+        <button class="btn btn-primary" onclick="showToast('📚','Article Opened!','Enjoy reading the complete organic farming guide.')">Read Full Article →</button>
+      </div>
+    </div>
+
+    <!-- Learn Grid -->
+    <div class="learn-grid" id="learnGrid">
+
+      <div class="learn-card" data-category="organic">
+        <div class="learn-card-thumb">🌿<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag">Organic Farming</span>
+          <div class="learn-card-title">How to Make Compost at Home</div>
+          <div class="learn-card-desc">Step-by-step guide to make high-quality compost using kitchen and farm waste. Reduce costs and improve soil health naturally.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 8 min read</span>
+          <span class="learn-card-meta">👁️ 12.4k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="pest">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(245,158,11,0.1))">🐛<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(249,115,22,0.1);color:#fdba74">Pest Control</span>
+          <div class="learn-card-title">Identifying & Treating Common Crop Pests</div>
+          <div class="learn-card-desc">Visual guide to identifying 15 common agricultural pests and natural treatment methods using neem and other organic solutions.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 12 min read</span>
+          <span class="learn-card-meta">👁️ 8.7k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="modern video">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(14,165,233,0.1))">🚁<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(99,102,241,0.1);color:#a5b4fc">Video Tutorial</span>
+          <div class="learn-card-title">Drone Spraying for Modern Farmers</div>
+          <div class="learn-card-desc">How drones are revolutionizing pesticide spraying. Save 60% water, cover 10x more area, and reduce chemical usage effectively.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">▶️ 18 min video</span>
+          <span class="learn-card-meta">👁️ 22.1k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="scheme">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(34,197,94,0.1))">🏛️<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(245,158,11,0.1);color:#fde68a">Govt Scheme</span>
+          <div class="learn-card-title">PM-KISAN: ₹6,000 Per Year – How to Apply</div>
+          <div class="learn-card-desc">Complete guide on PM Kisan Samman Nidhi scheme. Eligibility criteria, documents required, registration process, and payment status check.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 5 min read</span>
+          <span class="learn-card-meta">👁️ 45.2k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="modern">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(20,184,166,0.15),rgba(14,165,233,0.1))">💧<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(20,184,166,0.1);color:#5eead4">Modern Technique</span>
+          <div class="learn-card-title">Drip Irrigation: Save 50% Water</div>
+          <div class="learn-card-desc">Complete installation guide for drip irrigation systems. Includes component list, setup costs, and subsidy information from the government.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 15 min read</span>
+          <span class="learn-card-meta">👁️ 19.8k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="organic">
+        <div class="learn-card-thumb">🌾<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag">Organic Farming</span>
+          <div class="learn-card-title">Natural Fertilizers: Vermicompost & Biofertilizers</div>
+          <div class="learn-card-desc">How to produce your own organic fertilizers at low cost. Includes earthworm cultivation, bio-pesticide formulations, and application methods.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 10 min read</span>
+          <span class="learn-card-meta">👁️ 15.3k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="scheme">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(34,197,94,0.1))">💰<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(245,158,11,0.1);color:#fde68a">Govt Scheme</span>
+          <div class="learn-card-title">Fasal Bima Yojana – Crop Insurance Guide</div>
+          <div class="learn-card-desc">How to protect your income with PMFBY crop insurance. Coverage details, how to file claims, and premium subsidy rates.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 8 min read</span>
+          <span class="learn-card-meta">👁️ 31.5k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="pest video">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(245,158,11,0.1))">🦗<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(249,115,22,0.1);color:#fdba74">Video Tutorial</span>
+          <div class="learn-card-title">Dealing with Aphids & Whiteflies Organically</div>
+          <div class="learn-card-desc">Video demonstration of neem oil spray preparation and application to control aphids, whiteflies and other sucking pests naturally.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">▶️ 12 min video</span>
+          <span class="learn-card-meta">👁️ 9.4k views</span>
+        </div>
+      </div>
+
+      <div class="learn-card" data-category="modern">
+        <div class="learn-card-thumb" style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.1))">🤖<div class="learn-card-play">▶</div></div>
+        <div class="learn-card-body">
+          <span class="learn-card-tag" style="background:rgba(99,102,241,0.1);color:#a5b4fc">Modern Technique</span>
+          <div class="learn-card-title">Soil Testing: Why & How to Do It</div>
+          <div class="learn-card-desc">Understanding soil NPK levels, pH balance and micronutrients. Step-by-step guide to soil testing and interpreting results for better crop planning.</div>
+        </div>
+        <div class="learn-card-footer">
+          <span class="learn-card-meta">📖 6 min read</span>
+          <span class="learn-card-meta">👁️ 7.2k views</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+function filterLearn(cat, btn) {
+  document.querySelectorAll('.learn-cat').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.learn-card').forEach(c => {
+    const cats = c.getAttribute('data-category') || '';
+    c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+  });
+}
+// Add click to open article
+document.querySelectorAll('.learn-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.querySelector('.learn-card-title')?.textContent;
+    showToast('📚', 'Opening Article', title || 'Loading...');
+  });
+});
+</script>
+</body>
+</html>

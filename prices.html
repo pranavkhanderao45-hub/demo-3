@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Live Mandi Prices – Real-time crop prices from 320+ mandis across India." />
+  <title>Mandi Prices – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <style>
+    .price-cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin-bottom:2rem; }
+    .price-mini-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:1.25rem; transition:all 0.25s; cursor:default; }
+    .price-mini-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--border-muted); }
+    .pmc-crop { display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:0.5rem; }
+    .pmc-price { font-size:1.5rem; font-weight:900; color:var(--green-400); }
+    .pmc-change { font-size:0.75rem; font-weight:700; }
+    .pmc-unit { font-size:0.7rem; color:var(--text-muted); }
+    .trend-chart { display:flex; align-items:flex-end; gap:3px; height:32px; margin-top:0.5rem; }
+    .trend-bar { flex:1; border-radius:2px 2px 0 0; background:rgba(34,197,94,0.3); transition:height 0.5s; }
+    .chart-legend { display:flex; gap:1em; flex-wrap:wrap; font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; }
+    .chart-legend span { display:flex; align-items:center; gap:4px; }
+    .legend-dot { width:8px; height:8px; border-radius:50%; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link active">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">📈 Live Market Prices</div>
+  <h1>Real-Time <span class="text-gradient">Mandi Prices</span></h1>
+  <p>Live crop prices from 320+ mandis across 18 states. Updated every 30 minutes.</p>
+</div>
+
+<main style="padding:2rem 0 4rem">
+  <div class="container">
+
+    <!-- Ticker Bar -->
+    <div class="ticker-bar" style="border-radius:var(--radius-md);margin-bottom:2rem">
+      <div class="ticker-label"><span class="ticker-dot"></span>LIVE</div>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span class="tick-item"><strong>Wheat</strong> ₹2,150/qtl <span class="tick-up">▲1.2%</span></span>
+          <span class="tick-item"><strong>Rice</strong> ₹3,500/qtl <span class="tick-down">▼0.4%</span></span>
+          <span class="tick-item"><strong>Tomato</strong> ₹850/qtl <span class="tick-up">▲3.1%</span></span>
+          <span class="tick-item"><strong>Onion</strong> ₹1,200/qtl <span class="tick-up">▲2.2%</span></span>
+          <span class="tick-item"><strong>Cotton</strong> ₹6,200/qtl <span class="tick-down">▼0.8%</span></span>
+          <span class="tick-item"><strong>Soybean</strong> ₹4,100/qtl <span class="tick-up">▲1.5%</span></span>
+          <span class="tick-item"><strong>Maize</strong> ₹1,890/qtl <span class="tick-down">▼0.3%</span></span>
+          <span class="tick-item"><strong>Wheat</strong> ₹2,150/qtl <span class="tick-up">▲1.2%</span></span>
+          <span class="tick-item"><strong>Rice</strong> ₹3,500/qtl <span class="tick-down">▼0.4%</span></span>
+          <span class="tick-item"><strong>Tomato</strong> ₹850/qtl <span class="tick-up">▲3.1%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Mini Cards -->
+    <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem">📊 Top Crop Prices Today</h2>
+    <div class="price-cards-grid">
+      <div class="price-mini-card"><div class="pmc-crop"><span>🌾</span>Wheat</div><div class="pmc-price">₹2,150</div><div class="pmc-unit">per quintal · Amritsar</div><div class="pmc-change" style="color:var(--green-400)">▲ +₹25 (+1.2%)</div><div class="trend-chart"><div class="trend-bar" style="height:40%"></div><div class="trend-bar" style="height:55%"></div><div class="trend-bar" style="height:45%"></div><div class="trend-bar" style="height:70%"></div><div class="trend-bar" style="height:65%"></div><div class="trend-bar" style="height:80%"></div><div class="trend-bar" style="height:90%"></div></div></div>
+      <div class="price-mini-card"><div class="pmc-crop"><span>🌾</span>Basmati Rice</div><div class="pmc-price">₹3,500</div><div class="pmc-unit">per quintal · Karnal</div><div class="pmc-change" style="color:var(--rose-400)">▼ −₹15 (−0.4%)</div><div class="trend-chart"><div class="trend-bar" style="height:80%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:90%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:85%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:75%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:70%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:65%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:60%;background:rgba(244,63,94,0.3)"></div></div></div>
+      <div class="price-mini-card"><div class="pmc-crop"><span>🍅</span>Tomato</div><div class="pmc-price">₹850</div><div class="pmc-unit">per quintal · Nashik</div><div class="pmc-change" style="color:var(--green-400)">▲ +₹65 (+3.1%)</div><div class="trend-chart"><div class="trend-bar" style="height:30%"></div><div class="trend-bar" style="height:40%"></div><div class="trend-bar" style="height:35%"></div><div class="trend-bar" style="height:55%"></div><div class="trend-bar" style="height:60%"></div><div class="trend-bar" style="height:75%"></div><div class="trend-bar" style="height:95%"></div></div></div>
+      <div class="price-mini-card"><div class="pmc-crop"><span>🧅</span>Onion</div><div class="pmc-price">₹1,200</div><div class="pmc-unit">per quintal · Lasalgaon</div><div class="pmc-change" style="color:var(--green-400)">▲ +₹25 (+2.2%)</div><div class="trend-chart"><div class="trend-bar" style="height:50%"></div><div class="trend-bar" style="height:55%"></div><div class="trend-bar" style="height:60%"></div><div class="trend-bar" style="height:65%"></div><div class="trend-bar" style="height:70%"></div><div class="trend-bar" style="height:80%"></div><div class="trend-bar" style="height:90%"></div></div></div>
+      <div class="price-mini-card"><div class="pmc-crop"><span>🌿</span>Cotton</div><div class="pmc-price">₹6,200</div><div class="pmc-unit">per quintal · Surat</div><div class="pmc-change" style="color:var(--rose-400)">▼ −₹50 (−0.8%)</div><div class="trend-chart"><div class="trend-bar" style="height:90%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:85%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:80%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:75%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:70%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:65%;background:rgba(244,63,94,0.3)"></div><div class="trend-bar" style="height:60%;background:rgba(244,63,94,0.3)"></div></div></div>
+      <div class="price-mini-card"><div class="pmc-crop"><span>🫘</span>Soybean</div><div class="pmc-price">₹4,100</div><div class="pmc-unit">per quintal · Indore</div><div class="pmc-change" style="color:var(--green-400)">▲ +₹60 (+1.5%)</div><div class="trend-chart"><div class="trend-bar" style="height:45%"></div><div class="trend-bar" style="height:50%"></div><div class="trend-bar" style="height:60%"></div><div class="trend-bar" style="height:65%"></div><div class="trend-bar" style="height:70%"></div><div class="trend-bar" style="height:80%"></div><div class="trend-bar" style="height:95%"></div></div></div>
+    </div>
+
+    <!-- State Tabs + Full Table -->
+    <div class="prices-table-wrap">
+      <div class="prices-controls">
+        <div class="search-bar" style="min-width:200px">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search crop or mandi..." oninput="filterPriceTable(this.value)" />
+        </div>
+        <div class="price-state-tabs">
+          <button class="state-tab active" onclick="setStateTab(this,'all')">All States</button>
+          <button class="state-tab" onclick="setStateTab(this,'Punjab')">Punjab</button>
+          <button class="state-tab" onclick="setStateTab(this,'Maharashtra')">Maharashtra</button>
+          <button class="state-tab" onclick="setStateTab(this,'UP')">Uttar Pradesh</button>
+          <button class="state-tab" onclick="setStateTab(this,'Gujarat')">Gujarat</button>
+          <button class="state-tab" onclick="setStateTab(this,'MP')">Madhya Pradesh</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="prices-table" id="pricesTable">
+          <thead>
+            <tr>
+              <th>Crop</th>
+              <th>Mandi</th>
+              <th>State</th>
+              <th>Min (₹/qtl)</th>
+              <th>Max (₹/qtl)</th>
+              <th>Modal (₹/qtl)</th>
+              <th>Change</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="priceTableBody">
+            <tr data-state="Punjab"><td><div class="crop-cell"><span class="crop-emoji">🌾</span>Wheat</div></td><td>Amritsar</td><td>Punjab</td><td>₹2,050</td><td>₹2,250</td><td>₹2,150</td><td class="price-up">▲ +₹25 (+1.2%)</td><td>10 min ago</td></tr>
+            <tr data-state="Punjab"><td><div class="crop-cell"><span class="crop-emoji">🌾</span>Wheat</div></td><td>Ludhiana</td><td>Punjab</td><td>₹2,080</td><td>₹2,280</td><td>₹2,180</td><td class="price-up">▲ +₹30 (+1.4%)</td><td>15 min ago</td></tr>
+            <tr data-state="Punjab"><td><div class="crop-cell"><span class="crop-emoji">🌾</span>Basmati Rice</div></td><td>Karnal</td><td>Punjab</td><td>₹3,200</td><td>₹3,800</td><td>₹3,500</td><td class="price-down">▼ −₹15 (−0.4%)</td><td>12 min ago</td></tr>
+            <tr data-state="Maharashtra"><td><div class="crop-cell"><span class="crop-emoji">🍅</span>Tomato</div></td><td>Nashik</td><td>Maharashtra</td><td>₹700</td><td>₹1,000</td><td>₹850</td><td class="price-up">▲ +₹65 (+3.1%)</td><td>8 min ago</td></tr>
+            <tr data-state="Maharashtra"><td><div class="crop-cell"><span class="crop-emoji">🧅</span>Onion</div></td><td>Lasalgaon</td><td>Maharashtra</td><td>₹1,100</td><td>₹1,300</td><td>₹1,200</td><td class="price-up">▲ +₹25 (+2.2%)</td><td>5 min ago</td></tr>
+            <tr data-state="Gujarat"><td><div class="crop-cell"><span class="crop-emoji">🌿</span>Cotton (Bt)</div></td><td>Surat</td><td>Gujarat</td><td>₹5,900</td><td>₹6,500</td><td>₹6,200</td><td class="price-down">▼ −₹50 (−0.8%)</td><td>20 min ago</td></tr>
+            <tr data-state="MP"><td><div class="crop-cell"><span class="crop-emoji">🫘</span>Soybean</div></td><td>Indore</td><td>Madhya Pradesh</td><td>₹3,900</td><td>₹4,300</td><td>₹4,100</td><td class="price-up">▲ +₹60 (+1.5%)</td><td>25 min ago</td></tr>
+            <tr data-state="UP"><td><div class="crop-cell"><span class="crop-emoji">🥔</span>Potato</div></td><td>Agra</td><td>Uttar Pradesh</td><td>₹560</td><td>₹680</td><td>₹620</td><td class="price-up">▲ +₹27 (+4.5%)</td><td>30 min ago</td></tr>
+            <tr data-state="Punjab"><td><div class="crop-cell"><span class="crop-emoji">🌽</span>Maize</div></td><td>Patiala</td><td>Punjab</td><td>₹1,800</td><td>₹1,980</td><td>₹1,890</td><td class="price-down">▼ −₹5 (−0.3%)</td><td>18 min ago</td></tr>
+            <tr data-state="Maharashtra"><td><div class="crop-cell"><span class="crop-emoji">🌶️</span>Red Chilli</div></td><td>Nagpur</td><td>Maharashtra</td><td>₹9,200</td><td>₹10,400</td><td>₹9,800</td><td class="price-down">▼ −₹110 (−1.1%)</td><td>22 min ago</td></tr>
+            <tr data-state="Gujarat"><td><div class="crop-cell"><span class="crop-emoji">🥜</span>Groundnut</div></td><td>Rajkot</td><td>Gujarat</td><td>₹5,200</td><td>₹5,800</td><td>₹5,500</td><td class="price-up">▲ +₹40 (+0.7%)</td><td>14 min ago</td></tr>
+            <tr data-state="UP"><td><div class="crop-cell"><span class="crop-emoji">🍚</span>Sugarcane</div></td><td>Meerut</td><td>Uttar Pradesh</td><td>₹275</td><td>₹305</td><td>₹290</td><td class="price-up">▲ +₹2 (+0.7%)</td><td>28 min ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+let activeState = 'all';
+function setStateTab(el, state) {
+  document.querySelectorAll('.state-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  activeState = state;
+  filterPriceTable('');
+}
+function filterPriceTable(q) {
+  const rows = document.querySelectorAll('#priceTableBody tr');
+  rows.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    const state = r.getAttribute('data-state');
+    const stateMatch = activeState === 'all' || state === activeState || state === activeState.replace('UP','Uttar Pradesh').replace('MP','Madhya Pradesh');
+    r.style.display = (text.includes(q.toLowerCase()) && stateMatch) ? '' : 'none';
+  });
+}
+// Simulate live price updates
+setInterval(() => {
+  const cells = document.querySelectorAll('.price-up, .price-down');
+  if (cells.length) {
+    const r = Math.floor(Math.random() * cells.length);
+    cells[r].style.opacity = '0.5';
+    setTimeout(() => cells[r].style.opacity = '1', 500);
+  }
+  showToast('📈', 'Price Updated', 'Mandi prices refreshed just now.');
+}, 60000);
+</script>
+</body>
+</html>

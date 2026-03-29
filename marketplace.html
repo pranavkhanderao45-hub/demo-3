@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Marketplace – Buy and sell crops, seeds, fertilizers and farming tools directly." />
+  <title>Marketplace – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link active">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+      <button class="btn btn-primary" style="font-size:0.85rem;padding:10px 18px" onclick="openModal('sellModal')">+ Sell Crop</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">🛒 Marketplace</div>
+  <h1>Buy & Sell <span class="text-gradient">Farm Products</span></h1>
+  <p>Connect directly with buyers & sellers across India. Zero middlemen, better prices.</p>
+</div>
+
+<main style="padding: 2rem 0 4rem">
+  <div class="container">
+    <!-- Filters -->
+    <div class="marketplace-filters">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search crops, seeds, tools..." id="productSearch" oninput="filterProducts()" />
+      </div>
+      <div class="filter-chips-group" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="filter-chip active" data-filter="all" onclick="filterByCategory('all',this)">All</button>
+        <button class="filter-chip" data-filter="crops" onclick="filterByCategory('crops',this)">🌾 Crops</button>
+        <button class="filter-chip" data-filter="seeds" onclick="filterByCategory('seeds',this)">🌱 Seeds</button>
+        <button class="filter-chip" data-filter="fertilizer" onclick="filterByCategory('fertilizer',this)">🧪 Fertilizer</button>
+        <button class="filter-chip" data-filter="tools" onclick="filterByCategory('tools',this)">🔧 Tools</button>
+        <button class="filter-chip" data-filter="organic" onclick="filterByCategory('organic',this)">🍃 Organic</button>
+      </div>
+      <select class="form-select" style="width:auto;min-width:150px;border-radius:var(--radius-full)" onchange="sortProducts(this.value)">
+        <option value="default">Sort By</option>
+        <option value="price_low">Price: Low to High</option>
+        <option value="price_high">Price: High to Low</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+
+    <!-- Stats Bar -->
+    <div style="display:flex;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap;align-items:center">
+      <span style="color:var(--text-muted);font-size:0.875rem" id="productCount">Showing 12 products</span>
+      <span class="kpi-badge up" style="padding:6px 12px">✓ All sellers verified</span>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+
+      <div class="product-card" data-category="crops" data-price="2150">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(34,197,94,0.2),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🌾</div>
+          <span class="product-tag organic">Organic</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Premium Wheat (HD-2967)</div>
+          <div class="product-farmer">👨‍🌾 Suresh Kumar</div>
+          <div class="product-location">📍 Amritsar, Punjab</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹2,150</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Premium Wheat')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops" data-price="850">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(244,63,94,0.2),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🍅</div>
+          <span class="product-tag fresh">Fresh</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Fresh Tomatoes</div>
+          <div class="product-farmer">👩‍🌾 Priya Patil</div>
+          <div class="product-location">📍 Nashik, Maharashtra</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹850</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Fresh Tomatoes')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops" data-price="1200">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(34,197,94,0.1));display:flex;align-items:center;justify-content:center;font-size:4rem">🧅</div>
+          <span class="product-tag organic">Organic</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Premium Onion</div>
+          <div class="product-farmer">👨‍🌾 Raju Sharma</div>
+          <div class="product-location">📍 Lasalgaon, Maharashtra</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹1,200</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Premium Onion')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="seeds" data-price="450">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(20,184,166,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🌱</div>
+          <span class="product-tag fresh">Seeds</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Hybrid Tomato Seeds (PKM-1)</div>
+          <div class="product-farmer">🏪 AgroSeeds India</div>
+          <div class="product-location">📍 Pune, Maharashtra</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹450</div><div class="product-unit">per 500g pack</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Hybrid Tomato Seeds')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fertilizer" data-price="1200">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(249,115,22,0.1));display:flex;align-items:center;justify-content:center;font-size:4rem">🧪</div>
+          <span class="product-tag" style="color:#60a5fa;border-color:rgba(96,165,250,0.25)">Fertilizer</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">NPK 19-19-19 Fertilizer</div>
+          <div class="product-farmer">🏪 KisanAgro Store</div>
+          <div class="product-location">📍 Nagpur, Maharashtra</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹1,200</div><div class="product-unit">per 50kg bag</div></div>
+          <button class="btn-add-cart" onclick="addToCart('NPK Fertilizer')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops organic" data-price="6200">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(168,85,247,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🌿</div>
+          <span class="product-tag organic">Organic</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Premium Cotton (Bt)</div>
+          <div class="product-farmer">👨‍🌾 Amit Patel</div>
+          <div class="product-location">📍 Surat, Gujarat</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹6,200</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Premium Cotton')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops" data-price="3500">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(20,184,166,0.2));display:flex;align-items:center;justify-content:center;font-size:4rem">🍚</div>
+          <span class="product-tag fresh">Fresh</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Basmati Rice (1121)</div>
+          <div class="product-farmer">👨‍🌾 Harpreet Singh</div>
+          <div class="product-location">📍 Karnal, Haryana</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹3,500</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Basmati Rice')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="tools" data-price="2800">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(99,102,241,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🔧</div>
+          <span class="product-tag" style="color:#c4b5fd;border-color:rgba(196,181,253,0.25)">Tools</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Knapsack Sprayer (16L)</div>
+          <div class="product-farmer">🏪 FarmEquip Pro</div>
+          <div class="product-location">📍 Jaipur, Rajasthan</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹2,800</div><div class="product-unit">per unit</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Knapsack Sprayer')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops" data-price="4100">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(234,179,8,0.2),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:4rem">🫘</div>
+          <span class="product-tag organic">Organic</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Yellow Soybean</div>
+          <div class="product-farmer">👩‍🌾 Sunita Devi</div>
+          <div class="product-location">📍 Indore, MP</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹4,100</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Yellow Soybean')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fertilizer" data-price="890">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(20,184,166,0.2),rgba(34,197,94,0.1));display:flex;align-items:center;justify-content:center;font-size:4rem">🌊</div>
+          <span class="product-tag" style="color:#6ee7b7;border-color:rgba(110,231,183,0.25)">Organic</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Vermicompost (Organic)</div>
+          <div class="product-farmer">🏪 GreenGrow Solutions</div>
+          <div class="product-location">📍 Coimbatore, Tamil Nadu</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹890</div><div class="product-unit">per 25kg bag</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Vermicompost')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="seeds" data-price="380">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(245,158,11,0.1));display:flex;align-items:center;justify-content:center;font-size:4rem">🌶️</div>
+          <span class="product-tag fresh">Seeds</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Hybrid Chilli Seeds</div>
+          <div class="product-farmer">🏪 SeedMart India</div>
+          <div class="product-location">📍 Guntur, Andhra Pradesh</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹380</div><div class="product-unit">per 250g pack</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Hybrid Chilli Seeds')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="crops" data-price="620">
+        <div class="product-img-wrap">
+          <div style="height:180px;background:linear-gradient(135deg,rgba(251,207,232,0.15),rgba(168,85,247,0.1));display:flex;align-items:center;justify-content:center;font-size:4rem">🥔</div>
+          <span class="product-tag fresh">Fresh</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Fresh Potatoes (Kufri)</div>
+          <div class="product-farmer">👨‍🌾 Dinesh Yadav</div>
+          <div class="product-location">📍 Agra, UP</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">₹620</div><div class="product-unit">per quintal</div></div>
+          <button class="btn-add-cart" onclick="addToCart('Fresh Potatoes')">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="sellModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🌾 List Your Product</h3>
+      <span class="modal-close" onclick="closeModal('sellModal')">✕</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Product Name</label>
+      <input type="text" class="form-input" placeholder="e.g. Wheat, Tomato, Seeds" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select">
+          <option>Crops</option><option>Seeds</option><option>Fertilizer</option><option>Tools</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input type="number" class="form-input" placeholder="per unit" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Quantity Available</label>
+        <input type="text" class="form-input" placeholder="e.g. 50 qtl" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Unit</label>
+        <select class="form-select"><option>Quintal</option><option>Kg</option><option>Pack</option><option>Unit</option></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" placeholder="Describe your product..."></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="listProduct()">List Product 🚀</button>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🛒 Place Order</h3>
+      <span class="modal-close" onclick="closeModal('cartModal')">✕</span>
+    </div>
+    <p id="cartProductName" style="color:var(--green-400);font-weight:700;font-size:1.1rem;margin-bottom:1rem"></p>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-input" placeholder="Full name" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" placeholder="+91 98765 43210" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Quantity Required</label>
+        <input type="number" class="form-input" placeholder="e.g. 10" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Location</label>
+        <input type="text" class="form-input" placeholder="City, State" />
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="placeOrder()">Place Order ✅</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+let cartProduct = '';
+function addToCart(name) {
+  cartProduct = name;
+  document.getElementById('cartProductName').textContent = '🛒 ' + name;
+  openModal('cartModal');
+}
+function placeOrder() {
+  closeModal('cartModal');
+  showToast('✅', 'Order Placed!', `Your order for ${cartProduct} has been sent to the seller.`);
+}
+function listProduct() {
+  closeModal('sellModal');
+  showToast('🚀', 'Product Listed!', 'Your product is now live on the marketplace.');
+}
+function filterByCategory(cat, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.product-card');
+  let visible = 0;
+  cards.forEach(c => {
+    const cats = c.getAttribute('data-category') || '';
+    const show = cat === 'all' || cats.includes(cat);
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('productCount').textContent = `Showing ${visible} products`;
+}
+function filterProducts() {
+  const q = document.getElementById('productSearch').value.toLowerCase();
+  const cards = document.querySelectorAll('.product-card');
+  let visible = 0;
+  cards.forEach(c => {
+    const name = c.querySelector('.product-name')?.textContent.toLowerCase() || '';
+    const show = name.includes(q);
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('productCount').textContent = `Showing ${visible} products`;
+}
+function sortProducts(val) {
+  const grid = document.getElementById('productsGrid');
+  const cards = Array.from(grid.querySelectorAll('.product-card'));
+  if (val === 'price_low') cards.sort((a,b) => +a.dataset.price - +b.dataset.price);
+  if (val === 'price_high') cards.sort((a,b) => +b.dataset.price - +a.dataset.price);
+  cards.forEach(c => grid.appendChild(c));
+}
+</script>
+</body>
+</html>

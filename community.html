@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Community Forum – Ask questions, share problems and connect with farmers across India." />
+  <title>Community Forum – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link active">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+      <button class="btn btn-primary" style="font-size:0.85rem;padding:10px 18px" onclick="openModal('postModal')">+ New Post</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">💬 Community Forum</div>
+  <h1>Farmer <span class="text-gradient">Community</span></h1>
+  <p>Ask questions, share your experiences and help fellow farmers grow together.</p>
+</div>
+
+<main style="padding:2rem 0 4rem">
+  <div class="container">
+    <div class="community-layout">
+
+      <!-- Posts Feed -->
+      <div id="postsFeed">
+
+        <!-- Ask a Question Bar -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1rem;margin-bottom:1.5rem;display:flex;gap:1rem;align-items:center;cursor:pointer" onclick="openModal('postModal')">
+          <div class="post-avatar">RS</div>
+          <div style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);border-radius:999px;padding:12px 20px;color:var(--text-muted);font-size:0.9rem">What's on your mind? Share a question or experience...</div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.85rem">Post</button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div style="display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap">
+          <button class="filter-chip active" onclick="setCommunityFilter('all',this)">🔥 All Posts</button>
+          <button class="filter-chip" onclick="setCommunityFilter('question',this)">❓ Questions</button>
+          <button class="filter-chip" onclick="setCommunityFilter('tip',this)">💡 Tips & Tricks</button>
+          <button class="filter-chip" onclick="setCommunityFilter('success',this)">🏆 Success Stories</button>
+          <button class="filter-chip" onclick="setCommunityFilter('scheme',this)">🏛️ Schemes</button>
+        </div>
+
+        <!-- Post 1 -->
+        <div class="post-card" data-category="question">
+          <div class="post-header">
+            <div class="post-avatar">MK</div>
+            <div class="post-meta">
+              <div class="post-author">Mahesh Kulkarni</div>
+              <div class="post-time">📍 Pune, Maharashtra · 2 hours ago</div>
+            </div>
+            <span class="post-category">❓ Question</span>
+          </div>
+          <div class="post-title">My tomato plants have yellow leaves – what could be the cause?</div>
+          <div class="post-body">My 3-week old tomato plants are showing yellow leaves from the bottom. I've been watering regularly and applied DAP fertilizer 10 days ago. Is this a nitrogen deficiency or some disease? The village agriculture officer is on leave, so posting here for help.</div>
+          <div style="background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);padding:0.75rem;margin-bottom:1rem;font-size:0.8rem;color:var(--green-400)">🤖 AI Suggestion: This could be early blight or nitrogen deficiency. Consider foliar spray with 1% urea solution. More details in replies.</div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="likePost(this)">❤️ <span class="like-count">24</span> Likes</button>
+            <button class="post-action-btn" onclick="openReplies()">💬 13 Replies</button>
+            <button class="post-action-btn" onclick="showToast('🔗','Link Copied!','Post link copied to clipboard.')">🔗 Share</button>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="post-card" data-category="success">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">RS</div>
+            <div class="post-meta">
+              <div class="post-author">Ramesh Singh</div>
+              <div class="post-time">📍 Amritsar, Punjab · 5 hours ago</div>
+            </div>
+            <span class="post-category" style="background:rgba(34,197,94,0.1);color:var(--green-400);border-color:rgba(34,197,94,0.2)">🏆 Success</span>
+          </div>
+          <div class="post-title">Used KisanSetu to find better mandi – earned ₹80,000 more this season!</div>
+          <div class="post-body">Earlier I used to sell my wheat at Amritsar mandi for ₹1,750/qtl. After checking the price comparison feature on KisanSetu, I found Ludhiana mandi was giving ₹2,150/qtl. The extra 20km transport cost only ₹15/qtl but I made ₹385 more per quintal on my 200 qtl. That's ₹77,000 extra profit! Sharing so others can benefit too 🙏</div>
+          <div class="post-actions">
+            <button class="post-action-btn liked" onclick="likePost(this)">❤️ <span class="like-count">148</span> Likes</button>
+            <button class="post-action-btn">💬 32 Replies</button>
+            <button class="post-action-btn" onclick="showToast('🔗','Link Copied!','Post link copied.')">🔗 Share</button>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="post-card" data-category="tip">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#6366f1,#14b8a6)">PP</div>
+            <div class="post-meta">
+              <div class="post-author">Priya Patil</div>
+              <div class="post-time">📍 Nashik, Maharashtra · Yesterday</div>
+            </div>
+            <span class="post-category" style="background:rgba(99,102,241,0.1);color:#a5b4fc;border-color:rgba(99,102,241,0.2)">💡 Tip</span>
+          </div>
+          <div class="post-title">💡 Pro tip: Use neem oil spray early morning to prevent fungal infections</div>
+          <div class="post-body">I've been using 5ml neem oil + 1ml dish soap mixed in 1 litre water as a preventive spray every 15 days. Apply early morning before 8am for best results. Has reduced my pesticide costs by 40% this season. The insects don't develop resistance to neem unlike chemical pesticides. Try it!</div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="likePost(this)">❤️ <span class="like-count">87</span> Likes</button>
+            <button class="post-action-btn">💬 21 Replies</button>
+            <button class="post-action-btn" onclick="showToast('🔗','Link Copied!','Post link copied.')">🔗 Share</button>
+          </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="post-card" data-category="scheme">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#f59e0b,#22c55e)">DY</div>
+            <div class="post-meta">
+              <div class="post-author">Dinesh Yadav</div>
+              <div class="post-time">📍 Lucknow, UP · 2 days ago</div>
+            </div>
+            <span class="post-category" style="background:rgba(245,158,11,0.1);color:#fde68a;border-color:rgba(245,158,11,0.2)">🏛️ Scheme</span>
+          </div>
+          <div class="post-title">PM-KISAN 17th installment released – ₹2,000 coming this week!</div>
+          <div class="post-body">Good news for all farmers! The 17th installment of PM-KISAN scheme has been released. If you are registered, ₹2,000 will be credited to your account this week. Check your status at pmkisan.gov.in using your Aadhaar number. Last date to update bank details is 5th April for those who haven't received yet.</div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="likePost(this)">❤️ <span class="like-count">312</span> Likes</button>
+            <button class="post-action-btn">💬 67 Replies</button>
+            <button class="post-action-btn" onclick="showToast('🔗','Link Copied!','Post link copied.')">🔗 Share</button>
+          </div>
+        </div>
+
+        <!-- Post 5 -->
+        <div class="post-card" data-category="question">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#14b8a6,#6366f1)">AK</div>
+            <div class="post-meta">
+              <div class="post-author">Arjun Kumar</div>
+              <div class="post-time">📍 Bhopal, MP · 3 days ago</div>
+            </div>
+            <span class="post-category">❓ Question</span>
+          </div>
+          <div class="post-title">Best time to sow soybean in Madhya Pradesh – March or June?</div>
+          <div class="post-body">I want to start soybean cultivation for the first time this year. My land is in Sehore district, MP. The soil is black cotton soil (vertisol). Should I sow in late March or wait for monsoon in June? What variety would you recommend for our region?</div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="likePost(this)">❤️ <span class="like-count">19</span> Likes</button>
+            <button class="post-action-btn">💬 8 Replies</button>
+            <button class="post-action-btn" onclick="showToast('🔗','Link Copied!','Post link copied.')">🔗 Share</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="community-sidebar">
+        <div class="card">
+          <div class="sidebar-card-title">🔥 Trending Topics</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#" style="color:var(--text-muted);font-size:0.875rem;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--border-subtle)" onclick="showToast('🔍','Searching...','Loading posts about PM-KISAN.')">🏛️ #PM-KISAN payment</a>
+            <a href="#" style="color:var(--text-muted);font-size:0.875rem;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--border-subtle)">🍅 #Tomato prices rising</a>
+            <a href="#" style="color:var(--text-muted);font-size:0.875rem;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--border-subtle)">🌧️ #Monsoon 2026 forecast</a>
+            <a href="#" style="color:var(--text-muted);font-size:0.875rem;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--border-subtle)">🌿 #Organic certification</a>
+            <a href="#" style="color:var(--text-muted);font-size:0.875rem;text-decoration:none;padding:6px 0">🤖 #Drone spraying</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sidebar-card-title">👥 Top Contributors</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="post-avatar" style="width:36px;height:36px;font-size:0.75rem">RS</div>
+              <div><div style="font-weight:600;font-size:0.85rem">Ramesh Singh</div><div style="font-size:0.7rem;color:var(--text-muted)">523 posts · Punjab</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="post-avatar" style="width:36px;height:36px;font-size:0.75rem;background:linear-gradient(135deg,#f59e0b,#ef4444)">PP</div>
+              <div><div style="font-weight:600;font-size:0.85rem">Priya Patil</div><div style="font-size:0.7rem;color:var(--text-muted)">341 posts · Maharashtra</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="post-avatar" style="width:36px;height:36px;font-size:0.75rem;background:linear-gradient(135deg,#6366f1,#14b8a6)">DY</div>
+              <div><div style="font-weight:600;font-size:0.85rem">Dinesh Yadav</div><div style="font-size:0.7rem;color:var(--text-muted)">289 posts · UP</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,rgba(22,163,74,0.08),rgba(245,158,11,0.05));border-color:rgba(22,163,74,0.15)">
+          <div class="sidebar-card-title">📊 Community Stats</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="text-align:center"><div style="font-size:1.25rem;font-weight:800;color:var(--green-400)">12.4k</div><div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase">Members</div></div>
+            <div style="text-align:center"><div style="font-size:1.25rem;font-weight:800;color:var(--amber-400)">3.2k</div><div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase">Posts</div></div>
+            <div style="text-align:center"><div style="font-size:1.25rem;font-weight:800;color:var(--blue-400)">847</div><div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase">Questions</div></div>
+            <div style="text-align:center"><div style="font-size:1.25rem;font-weight:800;color:var(--purple-500)">94%</div><div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase">Resolved</div></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- New Post Modal -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h3>✍️ Create New Post</h3>
+      <span class="modal-close" onclick="closeModal('postModal')">✕</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Post Category</label>
+      <select class="form-select">
+        <option>❓ Question</option>
+        <option>💡 Tip & Trick</option>
+        <option>🏆 Success Story</option>
+        <option>🏛️ Government Scheme</option>
+        <option>📢 General Discussion</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input type="text" class="form-input" placeholder="Write a clear, descriptive title..." />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" style="min-height:150px" placeholder="Share your question, experience or advice in detail..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Location (optional)</label>
+      <input type="text" class="form-input" placeholder="e.g. Nashik, Maharashtra" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="submitPost()">Publish Post 🚀</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+function likePost(btn) {
+  const isLiked = btn.classList.contains('liked');
+  const countEl = btn.querySelector('.like-count');
+  const count = parseInt(countEl.textContent);
+  btn.classList.toggle('liked');
+  countEl.textContent = isLiked ? count - 1 : count + 1;
+}
+function openReplies() {
+  showToast('💬', 'Loading Replies...', 'Opening discussion thread.');
+}
+function submitPost() {
+  closeModal('postModal');
+  showToast('🚀', 'Post Published!', 'Your post is now visible to the community.');
+}
+function setCommunityFilter(cat, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.post-card').forEach(p => {
+    const category = p.getAttribute('data-category');
+    p.style.display = (cat === 'all' || category === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

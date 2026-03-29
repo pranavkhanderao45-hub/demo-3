@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login or Sign Up to KisanSetu – India's farmer support platform." />
+  <title>Login / Sign Up – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <style>
+    body { background: radial-gradient(ellipse at 20% 30%, rgba(22,163,74,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(245,158,11,0.05) 0%, transparent 60%), var(--bg-dark); }
+    .auth-layout { padding-top: 80px; }
+    .auth-card { animation: fadeUp 0.5s ease; }
+    .input-icon-wrap { position:relative; }
+    .input-icon-wrap .form-input { padding-left: 42px; }
+    .input-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:1rem; }
+    .floating-shapes { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .shape { position:absolute; border-radius:50%; filter:blur(60px); opacity:0.15; animation:float 8s ease-in-out infinite; }
+    .shape-1 { width:300px;height:300px;background:var(--green-500);top:-100px;left:-100px;animation-delay:0s; }
+    .shape-2 { width:200px;height:200px;background:var(--amber-500);bottom:-50px;right:-50px;animation-delay:3s; }
+    .shape-3 { width:150px;height:150px;background:var(--blue-500);top:50%;right:10%;animation-delay:1.5s; }
+    .password-toggle { position:absolute; right:14px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:1rem; }
+  </style>
+</head>
+<body>
+
+<div class="floating-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<!-- Minimal Nav -->
+<nav class="navbar scrolled" style="position:relative;background:rgba(10,15,13,0.95)">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <div class="nav-actions" style="margin-left:auto">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+      <a href="index.html" class="btn btn-outline">← Back to Home</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-layout" style="position:relative;z-index:1">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🌾</div>
+      <div class="auth-logo-text">KisanSetu</div>
+      <p style="color:var(--text-muted);font-size:0.875rem;margin-top:4px" data-lang="en">Empowering Every Farmer</p>
+      <p style="color:var(--text-muted);font-size:0.875rem;margin-top:4px" data-lang="hi" hidden>हर किसान को सशक्त बनाना</p>
+      <p style="color:var(--text-muted);font-size:0.875rem;margin-top:4px" data-lang="mr" hidden>प्रत्येक शेतकऱ्याला सशक्त करणे</p>
+    </div>
+
+    <!-- Toggle Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="showTab('login')">
+        <span data-lang="en">Login</span>
+        <span data-lang="hi" hidden>लॉगिन</span>
+        <span data-lang="mr" hidden>लॉगिन</span>
+      </button>
+      <button class="auth-tab" id="signupTab" onclick="showTab('signup')">
+        <span data-lang="en">Sign Up Free</span>
+        <span data-lang="hi" hidden>मुफ्त रजिस्टर करें</span>
+        <span data-lang="mr" hidden>मोफत नोंदणी करा</span>
+      </button>
+    </div>
+
+    <!-- Social Login -->
+    <div class="social-login">
+      <button class="social-btn" onclick="socialLogin('Google')"><span>🇬</span> Continue with Google</button>
+      <button class="social-btn" onclick="socialLogin('WhatsApp')"><span>💬</span> Continue with WhatsApp OTP</button>
+    </div>
+
+    <div class="auth-divider">or continue with email</div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" data-lang="en">Phone / Email</label>
+        <label class="form-label" data-lang="hi" hidden>फोन / ईमेल</label>
+        <label class="form-label" data-lang="mr" hidden>फोन / ईमेल</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon">📱</span>
+          <input type="text" class="form-input" placeholder="+91 98765 43210 or email" id="loginPhone" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-lang="en">Password</label>
+        <label class="form-label" data-lang="hi" hidden>पासवर्ड</label>
+        <label class="form-label" data-lang="mr" hidden>पासवर्ड</label>
+        <div class="input-icon-wrap" style="position:relative">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" placeholder="Your password" id="loginPass" required />
+          <span class="password-toggle" onclick="togglePassword('loginPass')">👁️</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem">
+        <a href="#" style="font-size:0.8rem;color:var(--green-400)" onclick="showToast('📧','OTP Sent!','Check your phone for the OTP.')">Forgot Password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:1rem" id="loginBtn">
+        <span data-lang="en">Login to KisanSetu</span>
+        <span data-lang="hi" hidden>किसानसेतु में लॉगिन करें</span>
+        <span data-lang="mr" hidden>किसानसेतूमध्ये लॉगिन करा</span>
+      </button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" style="display:none" onsubmit="handleSignup(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Ramesh" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Singh" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon">📱</span>
+          <input type="tel" class="form-input" placeholder="+91 98765 43210" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">State / District</label>
+        <select class="form-select" required>
+          <option value="">Select State</option>
+          <option>Punjab</option><option>Maharashtra</option><option>Uttar Pradesh</option>
+          <option>Gujarat</option><option>Madhya Pradesh</option><option>Rajasthan</option>
+          <option>Haryana</option><option>Bihar</option><option>Andhra Pradesh</option>
+          <option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option>
+          <option>Telangana</option><option>Odisha</option><option>West Bengal</option>
+          <option>Jharkhand</option><option>Chhattisgarh</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">I am a</label>
+        <select class="form-select" required>
+          <option>🌾 Farmer (Crop Grower)</option>
+          <option>🛒 Buyer / Trader</option>
+          <option>🚜 Equipment Owner</option>
+          <option>🎓 Agricultural Expert</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" placeholder="Create a strong password" required />
+          <span class="password-toggle" onclick="togglePassword('signupPass')">👁️</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:1.5rem">
+        <input type="checkbox" id="termsCheck" style="margin-top:4px;accent-color:var(--green-500)" required />
+        <label for="termsCheck" style="font-size:0.8rem;color:var(--text-muted)">I agree to the <a href="#" style="color:var(--green-400)">Terms of Service</a> and <a href="#" style="color:var(--green-400)">Privacy Policy</a></label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:1rem">
+        <span data-lang="en">Create Free Account 🌾</span>
+        <span data-lang="hi" hidden>मुफ्त खाता बनाएं 🌾</span>
+        <span data-lang="mr" hidden>मोफत खाते तयार करा 🌾</span>
+      </button>
+    </form>
+
+    <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:1.5rem">
+      🔒 Your data is secure and encrypted. We never share your information.
+    </p>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+// Check if coming from #signup link
+if (window.location.hash === '#signup') {
+  showTab('signup');
+}
+
+function showTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? '' : 'none';
+  document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+  document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = '⏳ Logging in...';
+  btn.disabled = true;
+  setTimeout(() => {
+    showToast('🎉', 'Welcome back!', 'Successfully logged in to KisanSetu.');
+    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+  }, 1500);
+}
+
+function handleSignup(e) {
+  e.preventDefault();
+  showToast('🎉', 'Account Created!', 'Welcome to KisanSetu! Redirecting to your dashboard...');
+  setTimeout(() => window.location.href = 'dashboard.html', 1500);
+}
+
+function socialLogin(provider) {
+  showToast('🔄', `Connecting with ${provider}...`, 'Please wait while we authenticate.');
+  setTimeout(() => {
+    showToast('✅', 'Login Successful!', `Logged in with ${provider}. Redirecting...`);
+    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+  }, 2000);
+}
+
+function togglePassword(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+</script>
+</body>
+</html>

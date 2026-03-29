@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Weather Forecast – 7-day weather forecast, rain alerts and farming advisories for your location." />
+  <title>Weather – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link active">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">⛅ Weather Forecast</div>
+  <h1>Farming-Smart <span class="text-gradient">Weather</span></h1>
+  <p>7-day hyper-local forecasts with rain alerts and farming advisories for your field.</p>
+</div>
+
+<main style="padding:2rem 0 4rem">
+  <div class="container">
+
+    <!-- Location Search -->
+    <div class="weather-page-hero">
+      <div class="weather-loc-search">
+        <input type="text" placeholder="🔍 Search your village, city or district..." id="locationInput" value="Amritsar, Punjab" />
+        <button class="btn btn-primary" onclick="searchWeather()">Get Forecast</button>
+        <button class="btn btn-outline" onclick="getLocation()">📍 Use My Location</button>
+      </div>
+
+      <!-- Big Temperature Display -->
+      <div class="weather-big-temp">
+        <div class="weather-big-icon" id="mainIcon">⛅</div>
+        <div>
+          <div class="weather-big-num" id="mainTemp">27°C</div>
+          <div class="weather-big-info">
+            <div class="weather-big-city" id="cityName">Amritsar, Punjab</div>
+            <div class="weather-big-desc" id="weatherDesc">Partly Cloudy</div>
+            <div class="weather-big-feels">Feels like 29°C · Humidity 72%</div>
+          </div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem">Last updated</div>
+          <div style="font-size:1.1rem;font-weight:700" id="updateTime">8:23 PM</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">28 March 2026</div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="weather-stats-row">
+        <div class="weather-stat-card">
+          <div class="weather-stat-icon">💧</div>
+          <div class="weather-stat-val">72%</div>
+          <div class="weather-stat-key">Humidity</div>
+        </div>
+        <div class="weather-stat-card">
+          <div class="weather-stat-icon">💨</div>
+          <div class="weather-stat-val">12 km/h</div>
+          <div class="weather-stat-key">Wind Speed</div>
+        </div>
+        <div class="weather-stat-card">
+          <div class="weather-stat-icon">🌧️</div>
+          <div class="weather-stat-val">18%</div>
+          <div class="weather-stat-key">Rain Chance</div>
+        </div>
+        <div class="weather-stat-card">
+          <div class="weather-stat-icon">👁️</div>
+          <div class="weather-stat-val">8 km</div>
+          <div class="weather-stat-key">Visibility</div>
+        </div>
+      </div>
+
+      <!-- 7-Day Forecast -->
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--text-secondary)">📅 7-Day Forecast</h3>
+      <div class="forecast-7day">
+        <div class="forecast-day-card today">
+          <div class="fdc-day">Today</div>
+          <div class="fdc-icon">⛅</div>
+          <div class="fdc-high">27°</div>
+          <div class="fdc-low">18°</div>
+          <div class="fdc-rain">18% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Sun</div>
+          <div class="fdc-icon">☀️</div>
+          <div class="fdc-high">30°</div>
+          <div class="fdc-low">21°</div>
+          <div class="fdc-rain">5% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Mon</div>
+          <div class="fdc-icon">🌦️</div>
+          <div class="fdc-high">24°</div>
+          <div class="fdc-low">16°</div>
+          <div class="fdc-rain">40% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Tue</div>
+          <div class="fdc-icon">🌧️</div>
+          <div class="fdc-high">21°</div>
+          <div class="fdc-low">14°</div>
+          <div class="fdc-rain">75% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Wed</div>
+          <div class="fdc-icon">⛈️</div>
+          <div class="fdc-high">19°</div>
+          <div class="fdc-low">13°</div>
+          <div class="fdc-rain">90% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Thu</div>
+          <div class="fdc-icon">🌤️</div>
+          <div class="fdc-high">23°</div>
+          <div class="fdc-low">15°</div>
+          <div class="fdc-rain">20% 🌧️</div>
+        </div>
+        <div class="forecast-day-card">
+          <div class="fdc-day">Fri</div>
+          <div class="fdc-icon">☀️</div>
+          <div class="fdc-high">28°</div>
+          <div class="fdc-low">19°</div>
+          <div class="fdc-rain">5% 🌧️</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Farming Advisory -->
+    <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem">🌾 Farming Advisory for Today</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem">
+      <div class="card" style="border-color:rgba(34,197,94,0.2)">
+        <div style="font-size:1.5rem;margin-bottom:0.5rem">✅</div>
+        <strong style="display:block;margin-bottom:0.5rem;color:var(--green-400)">Good for Sowing</strong>
+        <p style="font-size:0.875rem;color:var(--text-muted)">Soil temperature and humidity are ideal today. Good conditions to sow Kharif crops like maize and cotton.</p>
+      </div>
+      <div class="card" style="border-color:rgba(245,158,11,0.2)">
+        <div style="font-size:1.5rem;margin-bottom:0.5rem">⚠️</div>
+        <strong style="display:block;margin-bottom:0.5rem;color:var(--amber-400)">Rain Expected Tuesday</strong>
+        <p style="font-size:0.875rem;color:var(--text-muted)">Heavy rain (75%) expected on Tuesday. Delay harvesting activities. Cover stored produce with tarps.</p>
+      </div>
+      <div class="card" style="border-color:rgba(14,165,233,0.2)">
+        <div style="font-size:1.5rem;margin-bottom:0.5rem">💧</div>
+        <strong style="display:block;margin-bottom:0.5rem;color:var(--blue-400)">Irrigation Advisory</strong>
+        <p style="font-size:0.875rem;color:var(--text-muted)">Moderate humidity (72%) means reduce irrigation today. Skip irrigation on Monday as natural rain expected.</p>
+      </div>
+      <div class="card" style="border-color:rgba(168,85,247,0.2)">
+        <div style="font-size:1.5rem;margin-bottom:0.5rem">🌡️</div>
+        <strong style="display:block;margin-bottom:0.5rem;color:var(--purple-500)">Frost Alert</strong>
+        <p style="font-size:0.875rem;color:var(--text-muted)">Night temperature will drop to 13°C on Wednesday. Protect sensitive crops like tomatoes and chillies from cold damage.</p>
+      </div>
+    </div>
+
+    <!-- Rain Alert Banner -->
+    <div style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(99,102,241,0.08));border:1px solid rgba(14,165,233,0.25);border-radius:var(--radius-lg);padding:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem">
+      <div style="font-size:3rem">🌧️</div>
+      <div style="flex:1">
+        <strong style="font-size:1.1rem;display:block;margin-bottom:0.25rem;color:var(--blue-400)">Heavy Rain Alert – Tuesday & Wednesday</strong>
+        <p style="color:var(--text-muted);font-size:0.875rem">Expected rainfall: 45-60mm over 2 days. Strong winds up to 35 km/h. Protect stored grain, check drainage systems, and avoid spraying pesticides.</p>
+      </div>
+      <button class="btn btn-primary" onclick="showToast('🔔','Alert Set!','You will receive SMS alerts before the rain.')">Set SMS Alert 🔔</button>
+    </div>
+
+    <!-- Hourly Forecast -->
+    <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem">⏰ Today's Hourly Forecast</h2>
+    <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;margin-bottom:2rem">
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center">
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">Now</div>
+        <div style="font-size:1.5rem;margin-bottom:4px">⛅</div>
+        <div style="font-weight:700">27°</div>
+        <div style="font-size:0.65rem;color:var(--blue-400)">18%</div>
+      </div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">9 PM</div><div style="font-size:1.5rem;margin-bottom:4px">🌤️</div><div style="font-weight:700">25°</div><div style="font-size:0.65rem;color:var(--blue-400)">12%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">10 PM</div><div style="font-size:1.5rem;margin-bottom:4px">🌙</div><div style="font-weight:700">23°</div><div style="font-size:0.65rem;color:var(--blue-400)">8%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">12 AM</div><div style="font-size:1.5rem;margin-bottom:4px">🌙</div><div style="font-weight:700">20°</div><div style="font-size:0.65rem;color:var(--blue-400)">5%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">3 AM</div><div style="font-size:1.5rem;margin-bottom:4px">🌙</div><div style="font-weight:700">18°</div><div style="font-size:0.65rem;color:var(--blue-400)">3%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">6 AM</div><div style="font-size:1.5rem;margin-bottom:4px">🌅</div><div style="font-weight:700">19°</div><div style="font-size:0.65rem;color:var(--blue-400)">6%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">9 AM</div><div style="font-size:1.5rem;margin-bottom:4px">☀️</div><div style="font-weight:700">23°</div><div style="font-size:0.65rem;color:var(--blue-400)">8%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">12 PM</div><div style="font-size:1.5rem;margin-bottom:4px">☀️</div><div style="font-weight:700">29°</div><div style="font-size:0.65rem;color:var(--blue-400)">5%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">3 PM</div><div style="font-size:1.5rem;margin-bottom:4px">🌤️</div><div style="font-weight:700">31°</div><div style="font-size:0.65rem;color:var(--blue-400)">3%</div></div>
+      <div class="weather-stat-card" style="flex-shrink:0;min-width:80px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">6 PM</div><div style="font-size:1.5rem;margin-bottom:4px">⛅</div><div style="font-weight:700">29°</div><div style="font-size:0.65rem;color:var(--blue-400)">10%</div></div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+function searchWeather() {
+  const loc = document.getElementById('locationInput').value;
+  if (loc.trim()) {
+    document.getElementById('cityName').textContent = loc;
+    showToast('⛅', 'Weather Updated!', `Forecast loaded for ${loc}`);
+  }
+}
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      showToast('📍', 'Location Detected!', 'Weather updated for your current location.');
+    }, () => showToast('❌', 'Location Error', 'Could not detect location. Please search manually.'));
+  }
+}
+document.getElementById('locationInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchWeather();
+});
+// Set current time
+document.getElementById('updateTime').textContent = new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+</script>
+</body>
+</html>

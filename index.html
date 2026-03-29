@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu – India's most powerful farmer support platform. Access live mandi prices, weather forecasts, crop marketplace, equipment rental and farming knowledge in one place." />
+  <title>KisanSetu – Empowering Every Farmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">KisanSetu</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher" id="langSwitcher">
+        <span class="lang-icon">🌐</span>
+        <select id="langSelect" onchange="switchLang(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </div>
+      <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+      <a href="login.html#signup" class="btn btn-primary" id="signupBtn">Sign Up Free</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="assets/images/hero.png" alt="Farmland at sunrise" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up">
+      <span class="badge-dot"></span>
+      <span data-lang="en">🇮🇳 Trusted by 50,000+ Farmers</span>
+      <span data-lang="hi" hidden>🇮🇳 50,000+ किसानों का भरोसा</span>
+      <span data-lang="mr" hidden>🇮🇳 50,000+ शेतकऱ्यांचा विश्वास</span>
+    </div>
+    <h1 class="hero-title animate-fade-up delay-1">
+      <span data-lang="en">Smart Farming<br/>Starts <span class="text-gradient">Here</span></span>
+      <span data-lang="hi" hidden>स्मार्ट खेती<br/>यहाँ से शुरू <span class="text-gradient">होती है</span></span>
+      <span data-lang="mr" hidden>स्मार्ट शेती<br/>येथून सुरू <span class="text-gradient">होते</span></span>
+    </h1>
+    <p class="hero-subtitle animate-fade-up delay-2">
+      <span data-lang="en">Live mandi prices · Weather forecasts · Sell your crops · Rent equipment · Learn modern farming — all in one powerful platform.</span>
+      <span data-lang="hi" hidden>लाइव मंडी भाव · मौसम पूर्वानुमान · फसल बेचें · उपकरण किराये पर लें · आधुनिक खेती सीखें — एक शक्तिशाली मंच पर।</span>
+      <span data-lang="mr" hidden>थेट मंडी भाव · हवामान अंदाज · पीक विका · उपकरणे भाड्याने घ्या · आधुनिक शेती शिका — एकाच शक्तिशाली व्यासपीठावर।</span>
+    </p>
+    <div class="hero-cta animate-fade-up delay-3">
+      <a href="login.html#signup" class="btn btn-hero-primary" id="heroSignup">
+        <span data-lang="en">Get Started Free</span>
+        <span data-lang="hi" hidden>मुफ्त शुरू करें</span>
+        <span data-lang="mr" hidden>मोफत सुरू करा</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="dashboard.html" class="btn btn-hero-outline" id="heroDemo">
+        <span data-lang="en">View Demo</span>
+        <span data-lang="hi" hidden>डेमो देखें</span>
+        <span data-lang="mr" hidden>डेमो पहा</span>
+      </a>
+    </div>
+    <div class="hero-stats animate-fade-up delay-4">
+      <div class="stat-item">
+        <span class="stat-number" data-target="50000">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label" data-lang="en">Farmers</span><span data-lang="hi" hidden>किसान</span><span data-lang="mr" hidden>शेतकरी</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="1200">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label" data-lang="en">Products Listed</span><span data-lang="hi" hidden>उत्पाद</span><span data-lang="mr" hidden>उत्पादने</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="320">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label" data-lang="en">Mandis Tracked</span><span data-lang="hi" hidden>मंडियाँ</span><span data-lang="mr" hidden>मंडया</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="18">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label" data-lang="en">States Covered</span><span data-lang="hi" hidden>राज्य</span><span data-lang="mr" hidden>राज्ये</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE TICKER ===== -->
+<div class="ticker-bar">
+  <div class="ticker-label">
+    <span class="ticker-dot"></span>
+    <span data-lang="en">LIVE PRICES</span>
+    <span data-lang="hi" hidden>लाइव भाव</span>
+    <span data-lang="mr" hidden>थेट भाव</span>
+  </div>
+  <div class="ticker-track">
+    <div class="ticker-content" id="tickerContent">
+      <span class="tick-item"><strong>Wheat</strong> ₹2,150/qtl <span class="tick-up">▲1.2%</span></span>
+      <span class="tick-item"><strong>Rice</strong> ₹3,500/qtl <span class="tick-down">▼0.4%</span></span>
+      <span class="tick-item"><strong>Tomato</strong> ₹850/qtl <span class="tick-up">▲3.1%</span></span>
+      <span class="tick-item"><strong>Onion</strong> ₹1,200/qtl <span class="tick-up">▲2.2%</span></span>
+      <span class="tick-item"><strong>Cotton</strong> ₹6,200/qtl <span class="tick-down">▼0.8%</span></span>
+      <span class="tick-item"><strong>Soybean</strong> ₹4,100/qtl <span class="tick-up">▲1.5%</span></span>
+      <span class="tick-item"><strong>Maize</strong> ₹1,890/qtl <span class="tick-down">▼0.3%</span></span>
+      <span class="tick-item"><strong>Sugarcane</strong> ₹290/qtl <span class="tick-up">▲0.7%</span></span>
+      <span class="tick-item"><strong>Potato</strong> ₹620/qtl <span class="tick-up">▲4.5%</span></span>
+      <span class="tick-item"><strong>Chilli</strong> ₹9,800/qtl <span class="tick-down">▼1.1%</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="tick-item"><strong>Wheat</strong> ₹2,150/qtl <span class="tick-up">▲1.2%</span></span>
+      <span class="tick-item"><strong>Rice</strong> ₹3,500/qtl <span class="tick-down">▼0.4%</span></span>
+      <span class="tick-item"><strong>Tomato</strong> ₹850/qtl <span class="tick-up">▲3.1%</span></span>
+      <span class="tick-item"><strong>Onion</strong> ₹1,200/qtl <span class="tick-up">▲2.2%</span></span>
+      <span class="tick-item"><strong>Cotton</strong> ₹6,200/qtl <span class="tick-down">▼0.8%</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-lang="en">Everything You Need</span>
+      <span class="section-tag" data-lang="hi" hidden>सब कुछ एक जगह</span>
+      <span class="section-tag" data-lang="mr" hidden>सर्व एकत्र</span>
+      <h2 class="section-title" data-lang="en">One Platform. Endless Possibilities.</h2>
+      <h2 class="section-title" data-lang="hi" hidden>एक मंच। अनंत संभावनाएं।</h2>
+      <h2 class="section-title" data-lang="mr" hidden>एक व्यासपीठ. अनंत शक्यता.</h2>
+      <p class="section-subtitle" data-lang="en">From sowing to selling, KisanSetu supports every step of your farming journey.</p>
+      <p class="section-subtitle" data-lang="hi" hidden>बुवाई से बिक्री तक, किसानसेतु आपकी हर कदम पर मदद करता है।</p>
+      <p class="section-subtitle" data-lang="mr" hidden>पेरणीपासून विक्रीपर्यंत, किसानसेतु तुमच्या प्रत्येक पावलावर मदत करतो.</p>
+    </div>
+    <div class="features-grid">
+      <a href="dashboard.html" class="feature-card" id="feat-dashboard">
+        <div class="feature-icon-wrap" style="--accent:#22c55e">
+          <span class="feature-icon">📊</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Farmer Dashboard</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>किसान डैशबोर्ड</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>शेतकरी डॅशबोर्ड</h3>
+        <p class="feature-desc" data-lang="en">Track crops, expenses, profits and get personalised alerts in one place.</p>
+        <p class="feature-desc" data-lang="hi" hidden>फसल, खर्च, मुनाफा ट्रैक करें।</p>
+        <p class="feature-desc" data-lang="mr" hidden>पीक, खर्च, नफा ट्रॅक करा.</p>
+        <span class="feature-link">Explore →</span>
+      </a>
+      <a href="marketplace.html" class="feature-card" id="feat-marketplace">
+        <div class="feature-icon-wrap" style="--accent:#f59e0b">
+          <span class="feature-icon">🛒</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Marketplace</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>बाज़ार</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>बाजारपेठ</h3>
+        <p class="feature-desc" data-lang="en">Sell crops directly to buyers. Buy seeds, fertilizers and tools.</p>
+        <p class="feature-desc" data-lang="hi" hidden>सीधे खरीदारों को फसल बेचें।</p>
+        <p class="feature-desc" data-lang="mr" hidden>थेट विकत घेणाऱ्यांना पीक विका.</p>
+        <span class="feature-link">Shop Now →</span>
+      </a>
+      <a href="prices.html" class="feature-card" id="feat-prices">
+        <div class="feature-icon-wrap" style="--accent:#6366f1">
+          <span class="feature-icon">📈</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Mandi Prices</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>मंडी भाव</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>मंडी भाव</h3>
+        <p class="feature-desc" data-lang="en">Live crop prices from 320+ mandis. Compare locations and trends.</p>
+        <p class="feature-desc" data-lang="hi" hidden>320+ मंडियों के लाइव भाव।</p>
+        <p class="feature-desc" data-lang="mr" hidden>320+ मंडींचे थेट भाव.</p>
+        <span class="feature-link">Check Prices →</span>
+      </a>
+      <a href="weather.html" class="feature-card" id="feat-weather">
+        <div class="feature-icon-wrap" style="--accent:#0ea5e9">
+          <span class="feature-icon">⛅</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Weather Forecast</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>मौसम पूर्वानुमान</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>हवामान अंदाज</h3>
+        <p class="feature-desc" data-lang="en">7-day forecast, rain alerts, humidity & temperature updates.</p>
+        <p class="feature-desc" data-lang="hi" hidden>7 दिनों का पूर्वानुमान, बारिश चेतावनी।</p>
+        <p class="feature-desc" data-lang="mr" hidden>7 दिवसांचा अंदाज, पाऊस सतर्कता.</p>
+        <span class="feature-link">View Weather →</span>
+      </a>
+      <a href="learn.html" class="feature-card" id="feat-learn">
+        <div class="feature-icon-wrap" style="--accent:#ec4899">
+          <span class="feature-icon">📚</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Learning Hub</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>सीखने का केंद्र</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>शिक्षण केंद्र</h3>
+        <p class="feature-desc" data-lang="en">Farming techniques, pest control guides and government schemes.</p>
+        <p class="feature-desc" data-lang="hi" hidden>कृषि तकनीक, कीट नियंत्रण गाइड।</p>
+        <p class="feature-desc" data-lang="mr" hidden>शेती तंत्र, कीड नियंत्रण मार्गदर्शन.</p>
+        <span class="feature-link">Start Learning →</span>
+      </a>
+      <a href="community.html" class="feature-card" id="feat-community">
+        <div class="feature-icon-wrap" style="--accent:#14b8a6">
+          <span class="feature-icon">💬</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Community Forum</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>समुदाय मंच</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>समुदाय मंच</h3>
+        <p class="feature-desc" data-lang="en">Ask questions, share problems and connect with fellow farmers.</p>
+        <p class="feature-desc" data-lang="hi" hidden>सवाल पूछें, समाधान साझा करें।</p>
+        <p class="feature-desc" data-lang="mr" hidden>प्रश्न विचारा, उपाय शेअर करा.</p>
+        <span class="feature-link">Join Discussion →</span>
+      </a>
+      <a href="equipment.html" class="feature-card" id="feat-equipment">
+        <div class="feature-icon-wrap" style="--accent:#f97316">
+          <span class="feature-icon">🚜</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Equipment Rental</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>उपकरण किराया</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>उपकरणे भाडे</h3>
+        <p class="feature-desc" data-lang="en">Rent tractors, tools and equipment. Or list your own for rent.</p>
+        <p class="feature-desc" data-lang="hi" hidden>ट्रैक्टर और उपकरण किराये पर लें।</p>
+        <p class="feature-desc" data-lang="mr" hidden>ट्रॅक्टर आणि उपकरणे भाड्याने घ्या.</p>
+        <span class="feature-link">Rent Now →</span>
+      </a>
+      <div class="feature-card feature-highlight" id="feat-notification">
+        <div class="feature-icon-wrap" style="--accent:#a855f7">
+          <span class="feature-icon">🔔</span>
+        </div>
+        <h3 class="feature-title" data-lang="en">Smart Alerts</h3>
+        <h3 class="feature-title" data-lang="hi" hidden>स्मार्ट अलर्ट</h3>
+        <h3 class="feature-title" data-lang="mr" hidden>स्मार्ट सूचना</h3>
+        <p class="feature-desc" data-lang="en">SMS + WhatsApp alerts for weather, price changes and orders.</p>
+        <p class="feature-desc" data-lang="hi" hidden>मौसम, भाव और ऑर्डर के लिए SMS अलर्ट।</p>
+        <p class="feature-desc" data-lang="mr" hidden>हवामान, भाव आणि ऑर्डरसाठी SMS सूचना.</p>
+        <span class="feature-badge">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARKETPLACE SHOWCASE ===== -->
+<section class="showcase-section" id="showcase">
+  <div class="container showcase-grid">
+    <div class="showcase-content">
+      <span class="section-tag" data-lang="en">Direct Farm-to-Buyer</span>
+      <span class="section-tag" data-lang="hi" hidden>सीधा खेत से खरीदार</span>
+      <span class="section-tag" data-lang="mr" hidden>थेट शेतातून खरेदीदारापर्यंत</span>
+      <h2 class="showcase-title" data-lang="en">Sell Smarter.<br/>Earn <span class="text-gradient">More.</span></h2>
+      <h2 class="showcase-title" data-lang="hi" hidden>स्मार्ट तरीके से बेचें।<br/>ज़्यादा <span class="text-gradient">कमाएं।</span></h2>
+      <h2 class="showcase-title" data-lang="mr" hidden>स्मार्टपणे विका।<br/>जास्त <span class="text-gradient">कमवा.</span></h2>
+      <ul class="showcase-list">
+        <li>
+          <span class="check-icon">✓</span>
+          <span data-lang="en">Zero commission on first 3 listings</span>
+          <span data-lang="hi" hidden>पहले 3 उत्पादों पर शून्य कमीशन</span>
+          <span data-lang="mr" hidden>पहिल्या 3 उत्पादांवर शून्य कमिशन</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span data-lang="en">Direct buyer-farmer contact</span>
+          <span data-lang="hi" hidden>सीधे खरीदार-किसान संपर्क</span>
+          <span data-lang="mr" hidden>थेट खरेदीदार-शेतकरी संपर्क</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span data-lang="en">Order tracking in real time</span>
+          <span data-lang="hi" hidden>रियल-टाइम ऑर्डर ट्रैकिंग</span>
+          <span data-lang="mr" hidden>रियल-टाइम ऑर्डर ट्रॅकिंग</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span data-lang="en">Secure & verified buyer network</span>
+          <span data-lang="hi" hidden>सुरक्षित और सत्यापित खरीदार नेटवर्क</span>
+          <span data-lang="mr" hidden>सुरक्षित आणि सत्यापित खरेदीदार नेटवर्क</span>
+        </li>
+      </ul>
+      <a href="marketplace.html" class="btn btn-primary" id="showcaseBtn">
+        <span data-lang="en">Explore Marketplace</span>
+        <span data-lang="hi" hidden>बाज़ार देखें</span>
+        <span data-lang="mr" hidden>बाजारपेठ पहा</span>
+      </a>
+    </div>
+    <div class="showcase-image-wrap">
+      <img src="assets/images/marketplace.png" alt="Farmers market produce" class="showcase-img" loading="lazy" />
+      <div class="showcase-badge-card">
+        <span class="badge-card-icon">🏷️</span>
+        <div>
+          <strong>₹2,150</strong>
+          <span data-lang="en">Wheat / Quintal</span>
+          <span data-lang="hi" hidden>गेहूँ / क्विंटल</span>
+          <span data-lang="mr" hidden>गहू / क्विंटल</span>
+        </div>
+        <span class="badge-card-trend up">▲ 1.2%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WEATHER SHOWCASE ===== -->
+<section class="weather-preview-section" id="weatherPreview">
+  <div class="container weather-preview-grid">
+    <div class="weather-preview-image">
+      <img src="assets/images/weather.png" alt="Weather forecast illustration" loading="lazy" />
+      <div class="weather-mini-card">
+        <div class="weather-mini-icon">🌦️</div>
+        <div>
+          <div class="weather-mini-temp">27°C</div>
+          <div class="weather-mini-loc" data-lang="en">Pune, Maharashtra</div>
+          <div class="weather-mini-loc" data-lang="hi" hidden>पुणे, महाराष्ट्र</div>
+          <div class="weather-mini-loc" data-lang="mr" hidden>पुणे, महाराष्ट्र</div>
+        </div>
+        <div class="weather-mini-desc" data-lang="en">Partly Cloudy</div>
+        <div class="weather-mini-desc" data-lang="hi" hidden>आंशिक बादल</div>
+        <div class="weather-mini-desc" data-lang="mr" hidden>अंशतः ढगाळ</div>
+      </div>
+    </div>
+    <div class="weather-preview-content">
+      <span class="section-tag" data-lang="en">Plan Smarter, Farm Better</span>
+      <span class="section-tag" data-lang="hi" hidden>स्मार्ट योजना, बेहतर खेती</span>
+      <span class="section-tag" data-lang="mr" hidden>स्मार्ट नियोजन, उत्तम शेती</span>
+      <h2 class="showcase-title" data-lang="en">Weather-Powered<br/><span class="text-gradient">Farming Decisions</span></h2>
+      <h2 class="showcase-title" data-lang="hi" hidden>मौसम-आधारित<br/><span class="text-gradient">खेती के फैसले</span></h2>
+      <h2 class="showcase-title" data-lang="mr" hidden>हवामान-आधारित<br/><span class="text-gradient">शेती निर्णय</span></h2>
+      <div class="weather-features">
+        <div class="weather-feat-item">
+          <span class="wfi">🌡️</span>
+          <div>
+            <strong data-lang="en">Temperature & Humidity</strong>
+            <strong data-lang="hi" hidden>तापमान और आर्द्रता</strong>
+            <strong data-lang="mr" hidden>तापमान आणि आर्द्रता</strong>
+            <p data-lang="en">Hourly updates for farming decisions</p>
+            <p data-lang="hi" hidden>खेती के फैसलों के लिए घंटे-दर-घंटे अपडेट</p>
+            <p data-lang="mr" hidden>शेतीच्या निर्णयांसाठी तासाभराचे अपडेट</p>
+          </div>
+        </div>
+        <div class="weather-feat-item">
+          <span class="wfi">🌧️</span>
+          <div>
+            <strong data-lang="en">Rain Alerts</strong>
+            <strong data-lang="hi" hidden>बारिश चेतावनी</strong>
+            <strong data-lang="mr" hidden>पाऊस सतर्कता</strong>
+            <p data-lang="en">Get notified before rain to protect your crops</p>
+            <p data-lang="hi" hidden>फसल को बचाने के लिए बारिश से पहले सूचना</p>
+            <p data-lang="mr" hidden>पीक वाचवण्यासाठी पाऊसापूर्वी सूचना</p>
+          </div>
+        </div>
+        <div class="weather-feat-item">
+          <span class="wfi">📍</span>
+          <div>
+            <strong data-lang="en">Location-Based</strong>
+            <strong data-lang="hi" hidden>स्थान-आधारित</strong>
+            <strong data-lang="mr" hidden>स्थान-आधारित</strong>
+            <p data-lang="en">Your village, your forecast – hyper-local data</p>
+            <p data-lang="hi" hidden>आपके गाँव का मौसम – हाइपर-लोकल डेटा</p>
+            <p data-lang="mr" hidden>तुमच्या गावाचे हवामान – हायपर-लोकल डेटा</p>
+          </div>
+        </div>
+      </div>
+      <a href="weather.html" class="btn btn-primary" id="weatherBtn">
+        <span data-lang="en">Check Your Forecast</span>
+        <span data-lang="hi" hidden>अपना मौसम देखें</span>
+        <span data-lang="mr" hidden>तुमचे हवामान पहा</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-lang="en">Farmer Stories</span>
+      <span class="section-tag" data-lang="hi" hidden>किसानों की कहानियाँ</span>
+      <span class="section-tag" data-lang="mr" hidden>शेतकऱ्यांच्या कथा</span>
+      <h2 class="section-title" data-lang="en">Real Farmers. Real Impact.</h2>
+      <h2 class="section-title" data-lang="hi" hidden>असली किसान। असला असर।</h2>
+      <h2 class="section-title" data-lang="mr" hidden>खरे शेतकरी. खरा प्रभाव.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" id="test1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"KisanSetu helped me get ₹400 more per quintal for my wheat by showing me better mandis nearby. I made ₹80,000 extra this season!"</p>
+        <div class="test-author">
+          <div class="test-avatar">RS</div>
+          <div>
+            <strong>Ramesh Singh</strong>
+            <span>Wheat Farmer, Punjab</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" id="test2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"The weather alerts saved my tomato crop from hail damage. I covered my field just in time because of the 2-hour advance warning!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">PP</div>
+          <div>
+            <strong>Priya Patil</strong>
+            <span>Tomato Farmer, Maharashtra</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" id="test3">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"I rented my tractor to 5 nearby farmers and earned ₹15,000 extra last month – just through the equipment listing feature!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:linear-gradient(135deg,#6366f1,#14b8a6)">AK</div>
+          <div>
+            <strong>Arjun Kumar</strong>
+            <span>Equipment Owner, UP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section" id="cta">
+  <div class="container cta-content">
+    <h2 class="cta-title" data-lang="en">Ready to Transform<br/>Your Farm? 🌾</h2>
+    <h2 class="cta-title" data-lang="hi" hidden>अपनी खेती बदलने के लिए तैयार हैं? 🌾</h2>
+    <h2 class="cta-title" data-lang="mr" hidden>तुमची शेती बदलण्यास तयार आहात? 🌾</h2>
+    <p class="cta-subtitle" data-lang="en">Join 50,000+ farmers already growing smarter with KisanSetu. It's free to start.</p>
+    <p class="cta-subtitle" data-lang="hi" hidden>50,000+ किसानों के साथ जुड़ें जो पहले से किसानसेतु के साथ स्मार्ट खेती कर रहे हैं।</p>
+    <p class="cta-subtitle" data-lang="mr" hidden>50,000+ शेतकऱ्यांसोबत सामील व्हा जे आधीच किसानसेतूसह स्मार्ट शेती करत आहेत.</p>
+    <div class="cta-buttons">
+      <a href="login.html#signup" class="btn btn-hero-primary" id="ctaSignup">
+        <span data-lang="en">Create Free Account</span>
+        <span data-lang="hi" hidden>मुफ्त खाता बनाएं</span>
+        <span data-lang="mr" hidden>मोफत खाते तयार करा</span>
+      </a>
+      <a href="dashboard.html" class="btn btn-hero-outline" id="ctaDemo">
+        <span data-lang="en">Try Demo First</span>
+        <span data-lang="hi" hidden>पहले डेमो देखें</span>
+        <span data-lang="mr" hidden>आधी डेमो पहा</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-icon">🌾</span>
+        <span class="logo-text">KisanSetu</span>
+      </div>
+      <p class="footer-tagline" data-lang="en">Bridging the gap between farmers and technology for a prosperous agricultural future.</p>
+      <p class="footer-tagline" data-lang="hi" hidden>समृद्ध कृषि भविष्य के लिए किसानों और प्रौद्योगिकी के बीच की खाई को पाटना।</p>
+      <p class="footer-tagline" data-lang="mr" hidden>समृद्ध शेती भविष्यासाठी शेतकरी आणि तंत्रज्ञान यांच्यातील दरी भरणे.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+        <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4 data-lang="en">Features</h4>
+      <h4 data-lang="hi" hidden>सुविधाएं</h4>
+      <h4 data-lang="mr" hidden>वैशिष्ट्ये</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="prices.html">Mandi Prices</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="learn.html">Learning Hub</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="equipment.html">Equipment</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4 data-lang="en">Support</h4>
+      <h4 data-lang="hi" hidden>सहायता</h4>
+      <h4 data-lang="mr" hidden>समर्थन</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Government Schemes</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-app-col">
+      <h4 data-lang="en">Download App</h4>
+      <h4 data-lang="hi" hidden>ऐप डाउनलोड करें</h4>
+      <h4 data-lang="mr" hidden>अॅप डाउनलोड करा</h4>
+      <p class="coming-soon-text" data-lang="en">Android app coming soon!</p>
+      <p class="coming-soon-text" data-lang="hi" hidden>एंड्रॉयड ऐप जल्द आ रहा है!</p>
+      <p class="coming-soon-text" data-lang="mr" hidden>Android अॅप लवकरच येत आहे!</p>
+      <div class="app-store-btns">
+        <a href="#" class="app-store-btn">
+          <span>🤖</span>
+          <div><small>Get it on</small><strong>Google Play</strong></div>
+        </a>
+      </div>
+      <div class="footer-langs">
+        <p data-lang="en">Available in:</p>
+        <p data-lang="hi" hidden>उपलब्ध भाषाएं:</p>
+        <p data-lang="mr" hidden>उपलब्ध भाषा:</p>
+        <span class="lang-badge">English</span>
+        <span class="lang-badge">हिंदी</span>
+        <span class="lang-badge">मराठी</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p>
+    <p class="footer-bottom-right" data-lang="en">🌾 Empowering Farmers. Feeding the Nation.</p>
+    <p class="footer-bottom-right" data-lang="hi" hidden>🌾 किसानों को सशक्त करें। राष्ट्र को खिलाएं।</p>
+    <p class="footer-bottom-right" data-lang="mr" hidden>🌾 शेतकऱ्यांना सशक्त करा. राष्ट्राला खाऊ घाला.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

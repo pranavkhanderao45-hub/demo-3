@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KisanSetu Equipment Rental – Rent tractors, sprayers and farming equipment near you." />
+  <title>Equipment Rental – KisanSetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🌾</span><span class="logo-text">KisanSetu</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="prices.html" class="nav-link">Mandi Prices</a></li>
+      <li><a href="weather.html" class="nav-link">Weather</a></li>
+      <li><a href="learn.html" class="nav-link">Learn</a></li>
+      <li><a href="community.html" class="nav-link">Community</a></li>
+      <li><a href="equipment.html" class="nav-link active">Equipment</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher"><span class="lang-icon">🌐</span><select id="langSelect" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div>
+      <button class="btn btn-primary" style="font-size:0.85rem;padding:10px 18px" onclick="openModal('listEquipModal')">+ List Equipment</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-tag">🚜 Equipment Rental</div>
+  <h1>Rent Farming <span class="text-gradient">Equipment</span></h1>
+  <p>Find and rent tractors, sprayers, harvester and more from trusted owners near you.</p>
+</div>
+
+<main style="padding:2rem 0 4rem">
+  <div class="container">
+
+    <!-- Filters -->
+    <div class="marketplace-filters" style="margin-bottom:1.5rem">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search equipment..." oninput="filterEquipment(this.value)" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="filter-chip active" onclick="filterEquipCat('all',this)">All</button>
+        <button class="filter-chip" onclick="filterEquipCat('tractor',this)">🚜 Tractors</button>
+        <button class="filter-chip" onclick="filterEquipCat('sprayer',this)">💧 Sprayers</button>
+        <button class="filter-chip" onclick="filterEquipCat('harvester',this)">⚙️ Harvesters</button>
+        <button class="filter-chip" onclick="filterEquipCat('irrigation',this)">🌊 Irrigation</button>
+        <button class="filter-chip" onclick="filterEquipCat('tool',this)">🔧 Hand Tools</button>
+      </div>
+    </div>
+
+    <!-- Equipment Grid -->
+    <div class="equipment-grid" id="equipmentGrid">
+
+      <div class="equip-card" data-category="tractor">
+        <div class="equip-img-wrap">
+          <img src="assets/images/equipment.png" alt="Tractor" class="equip-img" />
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🚜 Mahindra 475 DI Tractor</div>
+          <div class="equip-owner">👨‍🌾 Suresh Kumar · ⭐ 4.8 (42 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">47 HP</span>
+            <span class="equip-spec">2WD</span>
+            <span class="equip-spec">Amritsar, Punjab</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹1,500</div><div class="price-unit">per day (8 hrs)</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Mahindra 475 DI Tractor')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="tractor">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(245,158,11,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">🚜</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🚜 Sonalika 750 DI Tractor</div>
+          <div class="equip-owner">👨‍🌾 Harpreet Singh · ⭐ 4.6 (28 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">75 HP</span>
+            <span class="equip-spec">4WD</span>
+            <span class="equip-spec">Ludhiana, Punjab</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹2,200</div><div class="price-unit">per day (8 hrs)</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Sonalika 750 DI Tractor')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="harvester">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:5rem">⚙️</div>
+          <span class="equip-avail-badge booked">⏳ Booked till 31 Mar</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">⚙️ Combine Harvester (10 ft)</div>
+          <div class="equip-owner">🏢 AgroMech Services · ⭐ 4.9 (91 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">10 ft cut</span>
+            <span class="equip-spec">Wheat/Rice</span>
+            <span class="equip-spec">Patiala, Punjab</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹800</div><div class="price-unit">per acre (harvesting)</div></div>
+          <button class="btn btn-outline" style="padding:10px 18px;font-size:0.8rem" onclick="showToast('🗓️','Waitlist Added!','You will be notified when this becomes available.')">Join Waitlist</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="sprayer">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(14,165,233,0.15),rgba(20,184,166,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">🚁</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🚁 Agricultural Drone Sprayer</div>
+          <div class="equip-owner">🏢 KisanDrone Tech · ⭐ 4.7 (63 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">10L tank</span>
+            <span class="equip-spec">10 ac/hr</span>
+            <span class="equip-spec">Nashik, MH</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹400</div><div class="price-unit">per acre</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Agricultural Drone Sprayer')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="sprayer">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(14,165,233,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">💦</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">💦 Power Sprayer (20L Engine)</div>
+          <div class="equip-owner">👨‍🌾 Raju Patel · ⭐ 4.5 (17 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">20L tank</span>
+            <span class="equip-spec">Engine powered</span>
+            <span class="equip-spec">Surat, Gujarat</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹250</div><div class="price-unit">per day</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Power Sprayer 20L')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="irrigation">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(20,184,166,0.15),rgba(34,197,94,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">🌊</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🌊 Portable Pump Set (5 HP)</div>
+          <div class="equip-owner">👨‍🌾 Vijay Sharma · ⭐ 4.4 (23 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">5 HP diesel</span>
+            <span class="equip-spec">Includes pipes</span>
+            <span class="equip-spec">Indore, MP</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹350</div><div class="price-unit">per day</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Portable Pump Set 5HP')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="tractor">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(99,102,241,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">🏗️</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🏗️ Rotavator (7 ft) + Tractor</div>
+          <div class="equip-owner">👨‍🌾 Arvind Reddy · ⭐ 4.8 (51 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">7 ft width</span>
+            <span class="equip-spec">Deep tillage</span>
+            <span class="equip-spec">Hyderabad, TS</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹1,800</div><div class="price-unit">per day (8 hrs)</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Rotavator + Tractor')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="equip-card" data-category="tool">
+        <div class="equip-img-wrap">
+          <div style="height:200px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(249,115,22,0.1));display:flex;align-items:center;justify-content:center;font-size:5rem">🔧</div>
+          <span class="equip-avail-badge available">✓ Available</span>
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🔧 Weeder & Cultivator Set</div>
+          <div class="equip-owner">👩‍🌾 Meena Devi · ⭐ 4.3 (8 reviews)</div>
+          <div class="equip-specs">
+            <span class="equip-spec">Manual</span>
+            <span class="equip-spec">Set of 5</span>
+            <span class="equip-spec">Jaipur, RJ</span>
+          </div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-price"><div class="price-num">₹100</div><div class="price-unit">per day</div></div>
+          <button class="btn btn-primary" style="padding:10px 18px;font-size:0.8rem" onclick="bookEquip('Weeder & Cultivator Set')">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📅 Book Equipment</h3>
+      <span class="modal-close" onclick="closeModal('bookingModal')">✕</span>
+    </div>
+    <p id="bookingEquipName" style="color:var(--orange-500);font-weight:700;font-size:1.1rem;margin-bottom:1rem"></p>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-input" placeholder="Full name" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" placeholder="+91 98765 43210" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Start Date</label>
+        <input type="date" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">End Date</label>
+        <input type="date" class="form-input" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Usage Location / Village</label>
+      <input type="text" class="form-input" placeholder="Your village/location" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;background:linear-gradient(135deg,#f97316,#f59e0b)" onclick="confirmBooking()">Confirm Booking 🚜</button>
+  </div>
+</div>
+
+<!-- List Equipment Modal -->
+<div class="modal-overlay" id="listEquipModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🚜 List Your Equipment</h3>
+      <span class="modal-close" onclick="closeModal('listEquipModal')">✕</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Equipment Name</label>
+      <input type="text" class="form-input" placeholder="e.g. Mahindra 275 DI Tractor" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select"><option>Tractor</option><option>Sprayer</option><option>Harvester</option><option>Irrigation</option><option>Hand Tool</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input type="number" class="form-input" placeholder="per day/acre" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description / Specifications</label>
+      <textarea class="form-textarea" placeholder="HP, capacity, features..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Location</label>
+      <input type="text" class="form-input" placeholder="Your village, district, state" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="listEquipment()">List Equipment 🚀</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom container"><p>© 2026 KisanSetu. Made with ❤️ for Indian Farmers.</p><a href="index.html" style="color:var(--green-400)">← Back to Home</a></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+let currentEquip = '';
+function bookEquip(name) {
+  currentEquip = name;
+  document.getElementById('bookingEquipName').textContent = '🚜 ' + name;
+  openModal('bookingModal');
+}
+function confirmBooking() {
+  closeModal('bookingModal');
+  showToast('✅', 'Booking Confirmed!', `Your booking for ${currentEquip} has been sent to the owner.`);
+}
+function listEquipment() {
+  closeModal('listEquipModal');
+  showToast('🚀', 'Listed Successfully!', 'Your equipment is now live for rent.');
+}
+function filterEquipCat(cat, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.equip-card').forEach(c => {
+    const category = c.getAttribute('data-category');
+    c.style.display = (cat === 'all' || category === cat) ? '' : 'none';
+  });
+}
+function filterEquipment(q) {
+  document.querySelectorAll('.equip-card').forEach(c => {
+    const name = c.querySelector('.equip-name')?.textContent.toLowerCase() || '';
+    c.style.display = name.includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
